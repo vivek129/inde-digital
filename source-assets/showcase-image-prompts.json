@@ -1,0 +1,15 @@
+{
+  "generator": "Built-in image_gen",
+  "date": "2026-10-22",
+  "purpose": "Service spotlight imagery replacing oversized diagram cards",
+  "assets": [
+    {
+      "file": "public/media/performance-campaign-editorial.webp",
+      "prompt": "Use case: product-mockup. Create a premium commercial editorial photograph for INDE DIGITAL's performance marketing service. Landscape 3:2. A beautifully designed large desktop monitor on a clean light grey desk, shot close at a slight angle, displays a professional navy-and-white advertising workspace. Three distinct coherent UI regions show a search ad preview, a real looking orange/navy social ad creative with the headline 'Find your next customer.', and a simple orange conversion trend line. A smartphone in the foreground shows the matching landing page with a prominent enquiry button. Hero image must communicate Google search ads, paid social campaigns and lead generation immediately. Restrained Indian creative agency art direction, realistic matte devices, daylight, exquisitely composed, sharp convincing interface design. Color palette deep navy #0B2347, vivid orange #FF6200, white and off-white #F7F7F5, no colored accent logos. Text limited to large clear labels 'Campaigns', 'Search', 'Social', and 'Enquiries'. No numerical metrics, fabricated ROI, fake client brand logos, giant flowcharts, arrows, floating panels, paper ribbons, 3D abstractions, neon, robots, watermark. Leave generous edges so the monitor and phone remain fully visible."
+    },
+    {
+      "file": "public/media/crm-automation-editorial.webp",
+      "prompt": "Use case: photorealistic-natural. Landscape 3:2 high-end commercial editorial photograph illustrating INDE DIGITAL's AI and CRM automation services. Close elevated three-quarter view of a premium laptop on a tidy off-white desk, with a person's hand naturally on the trackpad. On the laptop screen is a beautifully legible, professionally designed CRM workspace in deep navy #0B2347 and white: three clean columns headed 'New enquiry', 'In review', and 'Follow-up', containing a few elegant contact cards with orange accent marks, no personal details or readable invented names. Beside the laptop an upright smartphone shows a crisp orange-accented 'New enquiry' notification on navy. Emphasize the connection between incoming leads, human review and timely follow-up through real software UI rather than diagrams. Restrained palette navy, orange #FF6200, off-white #F7F7F5, natural skin and neutral device materials. Beautiful warm directional daylight, precise realistic screen rendering, sophisticated editorial composition, tactile understated human presence, confident minimal creative agency aesthetic. No robots, AI brains, glowing effects, flowchart arrows, floating nodes, confetti, paper craft, logos, watermarks, fake performance statistics, or extraneous props. Both screens fully in frame with breathing room."
+    }
+  ]
+}

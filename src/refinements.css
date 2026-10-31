@@ -1,0 +1,15 @@
+/* Readability refinements shared by the responsive layouts. */
+.process-track p,.insight-summary{font-size:16px}
+.needs label>span{font-size:14px}
+input,textarea{font-size:16px}
+.service-content li{font-size:13px}
+@media(max-width:700px){
+ .eyebrow,.capability-bar,.cover-note,.cover-bottom,.project-tag,.service-number,.about-signoff span,.insight .eyebrow,.form-end>span,.footer-bottom,.footer-bottom button,.modal-head .eyebrow{font-size:12px}
+ .button,.text-link,.footer-main nav{font-size:14px}
+ .field-row input{font-size:16px}
+ .service-content p,.article-section p{font-size:16px}
+ .service-content li{font-size:12px}
+ .field-row{grid-template-columns:1fr;gap:0}
+ .header>.text-link{font-size:12px;gap:8px;line-height:1.4;max-width:90px;flex-shrink:0}
+ .header>.text-link>span{display:none}
+}

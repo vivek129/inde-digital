@@ -1,0 +1,48 @@
+async (page) => {
+  const base=new URL(page.url()).origin;
+  const assert=(ok,message)=>{if(!ok)throw new Error(message)};
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(base+'/');
+  await page.getByRole('button',{name:'Open menu',exact:true}).click();
+  await page.getByRole('link',{name:'INDE DIGITAL home',exact:true}).first().click();
+  assert(await page.getByRole('button',{name:'Open menu',exact:true}).getAttribute('aria-expanded')==='false','Logo closes same-page menu');
+  await page.getByRole('button',{name:'Open menu',exact:true}).click();
+  await page.mouse.click(380,750);
+  assert(await page.getByRole('button',{name:'Open menu',exact:true}).getAttribute('aria-expanded')==='false','Outside click closes menu');
+  await page.setViewportSize({width:667,height:320});
+  await page.getByRole('button',{name:'Open menu',exact:true}).click();
+  const nav=page.getByRole('navigation',{name:'Main navigation'});
+  const bounds=await nav.boundingBox();
+  assert(bounds.y+bounds.height<=321,'Landscape menu fits viewport');
+  await nav.getByRole('link',{name:'Contact',exact:true}).scrollIntoViewIfNeeded();
+  const last=await nav.getByRole('link',{name:'Contact',exact:true}).boundingBox();
+  assert(last.y+last.height<=320,'Last landscape link is reachable');
+  await nav.getByRole('link',{name:'Services',exact:true}).click();
+  await page.waitForURL('**/services/');
+  assert(await page.getByRole('button',{name:'Open menu',exact:true}).getAttribute('aria-expanded')==='false','Route navigation closes menu');
+  await page.goto(base+'/');
+  await page.setViewportSize({width:1440,height:1000});
+  await page.waitForTimeout(1600);
+  let toggle=page.locator('.foot button');
+  if(await toggle.getAttribute('aria-pressed')==='true')await toggle.click();
+  assert(await page.locator('html').evaluate(el=>el.classList.contains('motion-off')),'Motion toggle disables animation');
+  await page.reload();
+  assert(await toggle.getAttribute('aria-pressed')==='false','Motion preference persists');
+  await toggle.click();
+  await page.waitForFunction(()=>document.querySelector('.foot button').getAttribute('aria-pressed')==='true');
+  await page.locator('#services').scrollIntoViewIfNeeded();
+  await page.getByRole('tab',{name:'AI & automation',exact:true}).click();
+  await page.waitForTimeout(120);
+  const moving=await page.getByRole('tabpanel').locator('.spotlight-image').evaluate(el=>el.style.transform);
+  assert(moving && moving!=='none','GSAP tab animation runs');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.waitForTimeout(150);
+  assert(await toggle.isDisabled(),'System reduced motion takes precedence');
+  assert(await page.getByRole('tabpanel').locator('.spotlight-image').evaluate(el=>!el.style.transform),'Tab animation reverts under reduced motion');
+  await page.getByRole('tab',{name:'Performance & growth',exact:true}).click();
+  assert(await page.getByRole('tabpanel').locator('.spotlight-image').evaluate(el=>!el.style.transform),'Reduced motion tab switch is static');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  return {passed:true,menuDismissal:true,landscapeMenu:true,clientNavigation:true,gsapMotion:true,preferencePersistence:true,reducedMotion:true};
+}
+

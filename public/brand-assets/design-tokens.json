@@ -1,0 +1,11 @@
+{
+  "brand": "INDE DIGITAL",
+  "version": "1.0.0",
+  "colors": {"orange":"#FF6200","navy":"#0B2347","white":"#FFFFFF","offWhite":"#F7F7F5","softOrange":"#FFF0E8","grey":"#667085","largeOrangeText":"#E85600","smallOrangeText":"#BF4900","divider":"#D9DDE2"},
+  "typography": {"family":"Manrope","weights":{"display":800,"heading":700,"subheading":600,"label":500,"body":400},"body":{"size":16,"lineHeight":1.65},"display":{"lineHeight":0.99,"tracking":"-0.06em"}},
+  "spacing":[8,12,16,24,32,48,64,96,112],
+  "grid":{"columns":12,"mobileGutter":24,"desktopGutter":"4.3vw"},
+  "motion":{"interactionMs":220,"revealMs":600,"entranceMs":1500,"easing":"cubic-bezier(.2,.75,.2,1)","respectReducedMotion":true},
+  "radius":{"control":3,"panel":0},
+  "logo":{"clearSpace":"dot height","horizontalMinimumPx":160,"symbolPreferredMinimumPx":48}
+}

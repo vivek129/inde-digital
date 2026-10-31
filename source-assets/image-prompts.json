@@ -1,0 +1,19 @@
+{
+  "generator": "Built-in image_gen",
+  "date": "2026-10-22",
+  "brand": "INDE DIGITAL",
+  "assets": [
+    {
+      "file": "public/media/flow-hero.webp",
+      "prompt": "Use case: stylized-concept. Create a premium editorial art photograph for INDE DIGITAL's website hero. Landscape 3:2 composition. A single broad vivid orange (#FF6200) ribbon of matte flexible paper sweeps through space in a beautiful continuous rising curve, suspended above a deep navy (#0B2347) rectangular plinth on an off-white (#F7F7F5) studio floor. The ribbon is an abstract expression of an idea gaining momentum, NOT a logo or lettering, not an infinity symbol. Confident sculptural composition, tactile paper texture, large softly lit backdrop, directional daylight from upper left, beautiful real soft shadows, sophisticated gallery art direction. Palette exclusively orange, navy and off-white. Object fills the frame with breathing room, hero subject in the center, no text, no typography, no watermark, no extra colors, no generic technology motifs. Photorealistic physical materials, not a shiny CGI torus."
+    },
+    {
+      "file": "public/media/identity-still-life.webp",
+      "prompt": "Use case: product-mockup. Landscape 3:2 premium editorial studio photograph for INDE DIGITAL brand identity studio project. Art-directed physical stationery still life on off-white #F7F7F5 architectural tabletop: a large deep navy #0B2347 unprinted portfolio folder angled diagonally, smaller vivid orange #FF6200 unprinted card on top, folded off-white paper, tall orange rectangular paper sleeve, crisp navy pencil. An expressive curved orange paper strip links the objects. Sophisticated composition shot from overhead with slight perspective, hard-soft afternoon sunlight and long precise shadows. Tactile uncoated paper, exquisite editorial brand campaign quality. Restrict palette to navy, orange, white and off-white. Leave all stationery blank for the authentic brand artwork to be applied separately. No text, invented logo, lettering, watermarks, laptop, coffee, plant or extra objects."
+    },
+    {
+      "file": "public/media/studio-editorial.webp",
+      "prompt": "Use case: photorealistic-natural. Landscape 3:2 editorial photograph for independent digital creative studio INDE DIGITAL. Close cropped scene of a sunlit creative worktable, human hands arranging orange #FF6200 and navy #0B2347 printed blank sheets and off-white paper into a coherent grid. One hand entering from the left with dark navy clothing sleeve. Tangible creative process, authentic paper grain, subtle cutting mat, one pencil, a curved orange paper strip echoing flow. Off-white tabletop and background, natural warm daylight, sophisticated high-end magazine art direction, asymmetrical considered composition, view from elevated diagonal angle. The palette is strictly orange, deep navy, off-white and natural skin. No readable typography, logos, invented branding, extra colors, watermarks, charts, neon or stock-photo handshake."
+    }
+  ]
+}

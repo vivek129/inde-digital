@@ -1,0 +1,223 @@
+- generic [active] [ref=f1e1]:
+  - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f1e3]:
+    - link "INDE DIGITAL home" [ref=f1e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f1e7]: INDE DIGITAL
+    - button "Open menu" [ref=f1e8] [cursor=pointer]:
+      - text: Menu
+      - generic [aria-hidden] [ref=f1e9]: +
+  - main [ref=f1e11]:
+    - region [ref=f1e12]:
+      - generic [ref=f1e13]:
+        - paragraph [ref=f1e14]: Independent minds. Connected thinking.
+        - heading "Ideas into Impact." [level=1] [ref=f1e16]:
+          - generic [ref=f1e17]: Ideas into
+          - generic [ref=f1e19]: Impact.
+        - generic [ref=f1e21]:
+          - paragraph [ref=f1e22]: Strategy, creativity and digital craft.Connected to move your business forward.
+          - generic [ref=f1e23]:
+            - link "Start a project" [ref=f1e24] [cursor=pointer]:
+              - /url: /contact/
+              - text: Start a project
+              - generic [aria-hidden] [ref=f1e25]: ↗
+            - link "Explore our work" [ref=f1e26] [cursor=pointer]:
+              - /url: /work/
+              - text: Explore our work
+              - generic [aria-hidden] [ref=f1e27]: →
+        - generic [ref=f1e28]:
+          - generic [ref=f1e29]: From a first thought.To what comes next.
+          - link "Explore the INDE perspective" [ref=f1e30] [cursor=pointer]:
+            - /url: "#perspective"
+            - text: Scroll to explore
+            - generic [aria-hidden] [ref=f1e31]: ↓
+      - figure "An idea, taking shape." [ref=f1e32]:
+        - img "An orange paper ribbon rising above a navy plinth in a sunlit studio" [ref=f1e34]
+        - generic [ref=f1e35]: The INDE perspective
+        - generic [ref=f1e39]:
+          - generic [ref=f1e40]: An idea, taking shape.
+          - generic [aria-hidden] [ref=f1e41]: ↗
+    - generic "Strategy, creative, performance, AI and automation. Ideas into impact." [ref=f1e42]:
+      - generic [aria-hidden] [ref=f1e43]:
+        - generic [ref=f1e44]: ·Strategy
+        - generic [ref=f1e45]: ·Creative
+        - generic [ref=f1e46]: ·Performance
+        - generic [ref=f1e47]: ·AI & automation
+        - generic [ref=f1e48]: ·Ideas into impact
+        - generic [ref=f1e49]: ·Strategy
+        - generic [ref=f1e50]: ·Creative
+        - generic [ref=f1e51]: ·Performance
+        - generic [ref=f1e52]: ·AI & automation
+        - generic [ref=f1e53]: ·Ideas into impact
+    - region [ref=f1e54]:
+      - generic [ref=f1e55]:
+        - paragraph [ref=f1e56]: The way we see it
+        - generic [ref=f1e57]:
+          - heading "Good thinking deserves to become something." [level=2] [ref=f1e58]: Good thinking deservesto become something.
+          - paragraph [ref=f1e59]: We bring the right disciplines together to turn a clear idea into a brand people feel, an experience they remember, and a next step they want to take.
+      - generic [ref=f1e60]:
+        - figure "A world around an idea. Identity & creative" [ref=f1e61]:
+          - generic [ref=f1e62]:
+            - img "Orange and navy stationery arranged on an off-white studio table" [ref=f1e64]
+            - generic [ref=f1e65]: INDE / Brand expressions
+          - generic [ref=f1e69]:
+            - generic [ref=f1e70]: A world around an idea.
+            - generic [ref=f1e71]: Identity & creative
+        - figure "Made with intent. Thinking & making" [ref=f1e72]:
+          - img "Hands arranging orange and navy paper into a creative composition" [ref=f1e75]
+          - generic [ref=f1e76]:
+            - generic [ref=f1e77]: Made with intent.
+            - generic [ref=f1e78]: Thinking & making
+    - region [ref=f1e79]:
+      - generic [ref=f1e80]:
+        - generic [ref=f1e81]:
+          - paragraph [ref=f1e82]: What we connect
+          - heading "Different disciplines. One direction." [level=2] [ref=f1e83]: Different disciplines.One direction.
+        - link "Explore our capabilities" [ref=f1e84] [cursor=pointer]:
+          - /url: /services/
+          - text: Explore our capabilities
+          - generic [aria-hidden] [ref=f1e85]: →
+      - generic [ref=f1e86]:
+        - link "01 Brand & strategy Find your point of difference." [ref=f1e87] [cursor=pointer]:
+          - /url: /services/
+          - generic [ref=f1e88]: "01"
+          - heading "Brand & strategy" [level=3] [ref=f1e89]
+          - paragraph [ref=f1e90]: Find your point of difference.
+          - generic [aria-hidden] [ref=f1e91]: ↗
+        - link "02 Creative & content Make the idea impossible to ignore." [ref=f1e92] [cursor=pointer]:
+          - /url: /services/
+          - generic [ref=f1e93]: "02"
+          - heading "Creative & content" [level=3] [ref=f1e94]
+          - paragraph [ref=f1e95]: Make the idea impossible to ignore.
+          - generic [aria-hidden] [ref=f1e96]: ↗
+        - link "03 Performance & growth Turn attention into action." [ref=f1e97] [cursor=pointer]:
+          - /url: /services/
+          - generic [ref=f1e98]: "03"
+          - heading "Performance & growth" [level=3] [ref=f1e99]
+          - paragraph [ref=f1e100]: Turn attention into action.
+          - generic [aria-hidden] [ref=f1e101]: ↗
+        - link "04 AI & automation Give good work more room to grow." [ref=f1e102] [cursor=pointer]:
+          - /url: /services/
+          - generic [ref=f1e103]: "04"
+          - heading "AI & automation" [level=3] [ref=f1e104]
+          - paragraph [ref=f1e105]: Give good work more room to grow.
+          - generic [aria-hidden] [ref=f1e106]: ↗
+    - region [ref=f1e107]:
+      - generic [ref=f1e108]:
+        - generic [ref=f1e109]:
+          - paragraph [ref=f1e110]: Inside the studio
+          - heading "Our first canvas. Our own identity." [level=2] [ref=f1e111]: Our first canvas.Our own identity.
+        - paragraph [ref=f1e112]: A look at how our thinking becomes a visual world. An INDE studio project, in development.
+      - 'link "Orange and navy stationery arranged on an off-white studio table INDE DIGITAL Brand identity / Digital experience One mark. A world in motion. FLOW: an idea moving through strategy, creative, distribution and automation towards impact. Explore the studio project" [ref=f1e113] [cursor=pointer]':
+        - /url: /work/inde-in-motion/
+        - generic [ref=f1e114]:
+          - img "Orange and navy stationery arranged on an off-white studio table" [ref=f1e116]
+          - generic [ref=f1e117]: INDE DIGITAL
+        - generic [ref=f1e121]:
+          - paragraph [ref=f1e122]: Brand identity / Digital experience
+          - heading "One mark. A world in motion." [level=2] [ref=f1e123]
+          - paragraph [ref=f1e124]: "FLOW: an idea moving through strategy, creative, distribution and automation towards impact."
+          - generic [ref=f1e125]:
+            - text: Explore the studio project
+            - generic [aria-hidden] [ref=f1e126]: ↗
+    - region [ref=f1e127]:
+      - generic [ref=f1e128]:
+        - generic [ref=f1e129]:
+          - paragraph [ref=f1e130]: From idea to impact
+          - heading "A clear way forward." [level=2] [ref=f1e131]
+        - paragraph [ref=f1e132]: Curiosity at the start.Purpose in every step.
+      - generic [ref=f1e133]:
+        - article [ref=f1e134]:
+          - generic [ref=f1e135]: "01"
+          - heading "Find the signal" [level=3] [ref=f1e136]
+          - paragraph [ref=f1e137]: Understand the business, the audience and the opportunity.
+        - article [ref=f1e138]:
+          - generic [ref=f1e139]: "02"
+          - heading "Build the idea" [level=3] [ref=f1e140]
+          - paragraph [ref=f1e141]: Turn insight into a clear strategic and creative direction.
+        - article [ref=f1e142]:
+          - generic [ref=f1e143]: "03"
+          - heading "Make it move" [level=3] [ref=f1e144]
+          - paragraph [ref=f1e145]: Launch the campaigns, content, websites and systems.
+        - article [ref=f1e146]:
+          - generic [ref=f1e147]: "04"
+          - heading "Measure the impact" [level=3] [ref=f1e148]
+          - paragraph [ref=f1e149]: Track what matters. Learn from the result. Keep improving.
+    - region [ref=f1e150]:
+      - generic [ref=f1e151]:
+        - generic [ref=f1e152]:
+          - paragraph [ref=f1e153]: A little perspective
+          - heading "Notes from INDE." [level=2] [ref=f1e154]
+        - link "All notes" [ref=f1e155] [cursor=pointer]:
+          - /url: /insights/
+          - text: All notes
+          - generic [aria-hidden] [ref=f1e156]: →
+      - generic [ref=f1e157]:
+        - link [ref=f1e158] [cursor=pointer]:
+          - /url: /insights/attention-is-a-start/
+          - img [aria-hidden] [ref=f1e161]:
+            - generic [ref=f1e178]: Next.
+            - generic [ref=f1e179]: What happens after the click.
+          - paragraph [ref=f1e180]: Perspective / Strategy
+          - heading "Attention is a start. What happens next?" [level=3] [ref=f1e181]
+          - paragraph [ref=f1e182]: A useful question to ask before the campaign brief.
+          - generic [aria-hidden] [ref=f1e183]: ↗
+        - link [ref=f1e184] [cursor=pointer]:
+          - /url: /insights/automate-friction/
+          - img [aria-hidden] [ref=f1e187]:
+            - generic [ref=f1e190]: The repeated
+            - generic [ref=f1e191]: hand-off.
+            - generic [ref=f1e192]: One clear path.
+          - paragraph [ref=f1e193]: Perspective / Systems
+          - heading "Automate the friction. Keep the human." [level=3] [ref=f1e194]
+          - paragraph [ref=f1e195]: A practical place to begin with AI and automation.
+          - generic [aria-hidden] [ref=f1e196]: ↗
+        - link [ref=f1e197] [cursor=pointer]:
+          - /url: /insights/identity-that-moves/
+          - img [aria-hidden] [ref=f1e200]:
+            - generic [ref=f1e202]: Aa
+            - generic [ref=f1e203]: Manrope · display, heading, body
+            - generic [ref=f1e208]: Energy
+            - generic [ref=f1e209]: Structure
+            - generic [ref=f1e210]: Space
+            - generic [ref=f1e211]: Warmth
+            - generic [ref=f1e212]: A system, not a sticker.
+          - paragraph [ref=f1e213]: Studio note / Identity
+          - heading "An identity should move with you." [level=3] [ref=f1e214]
+          - paragraph [ref=f1e215]: Why a logo is only the beginning of a brand system.
+          - generic [aria-hidden] [ref=f1e216]: ↗
+    - region [ref=f1e217]:
+      - generic [ref=f1e218]:
+        - paragraph [ref=f1e219]: Something on your mind?
+        - heading "Let’s make the next move." [level=2] [ref=f1e220]: Let’s makethe next move.
+        - link "Tell us your idea" [ref=f1e221] [cursor=pointer]:
+          - /url: /contact/
+          - text: Tell us your idea
+          - generic [aria-hidden] [ref=f1e222]: ↗
+  - contentinfo [ref=f1e225]:
+    - generic [ref=f1e226]:
+      - link "INDE DIGITAL home" [ref=f1e227] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f1e230]: INDE DIGITAL
+      - paragraph [ref=f1e231]: Ideas Into Impact.
+      - navigation "Footer navigation" [ref=f1e232]:
+        - link "Work" [ref=f1e233] [cursor=pointer]:
+          - /url: /work/
+        - link "Services" [ref=f1e234] [cursor=pointer]:
+          - /url: /services/
+        - link "About" [ref=f1e235] [cursor=pointer]:
+          - /url: /about/
+        - link "Insights" [ref=f1e236] [cursor=pointer]:
+          - /url: /insights/
+        - link "Contact" [ref=f1e237] [cursor=pointer]:
+          - /url: /contact/
+    - generic [ref=f1e238]:
+      - generic [ref=f1e239]: © 2026 INDE DIGITAL
+      - link "Brand system" [ref=f1e240] [cursor=pointer]:
+        - /url: /brand/
+        - text: Brand system ↗
+      - button "Motion off" [ref=f1e241] [cursor=pointer]
+      - link "Back to top ↑" [ref=f1e242] [cursor=pointer]:
+        - /url: "#main"
+  - button "Open Next.js Dev Tools" [ref=f1e248] [cursor=pointer]

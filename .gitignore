@@ -1,0 +1,42 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+
+# Netlify
+.netlify/
+
+# local builds
+dist/
+.prerender/
+build/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# OS and editors
+.DS_Store
+Thumbs.db
+*.swp
+
+# local verification output
+qa/
+
+# other hosts
+.vercel

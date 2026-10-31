@@ -1,0 +1,215 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - link "Skip to content" [ref=e3] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e4]:
+      - link "INDE DIGITAL home" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e8]: INDE DIGITAL
+      - navigation "Main navigation" [ref=e9]:
+        - link "Work" [ref=e10] [cursor=pointer]:
+          - /url: /work/
+        - link "Services" [ref=e11] [cursor=pointer]:
+          - /url: /services/
+        - link "About" [ref=e12] [cursor=pointer]:
+          - /url: /about/
+        - link "Insights" [ref=e13] [cursor=pointer]:
+          - /url: /insights/
+        - link "Contact" [ref=e14] [cursor=pointer]:
+          - /url: /contact/
+      - link "Start a project" [ref=e15] [cursor=pointer]:
+        - /url: /contact/
+        - text: Start a project
+        - generic [aria-hidden] [ref=e16]: ↗
+    - main [ref=e18]:
+      - region [ref=e19]:
+        - generic [ref=e20]:
+          - paragraph [ref=e21]: Brand. Creative. Growth. Connected.
+          - heading "Ideas into Impact." [level=1] [ref=e23]:
+            - generic [ref=e24]: Ideas into
+            - generic [ref=e26]: Impact.
+          - generic [ref=e28]:
+            - paragraph [ref=e29]: We connect brand strategy, creative campaigns and digital systems to help your business move forward.
+            - generic [ref=e30]:
+              - link "Start a project" [ref=e31] [cursor=pointer]:
+                - /url: /contact/
+                - text: Start a project
+                - generic [aria-hidden] [ref=e32]: ↗
+              - link "Find your next move" [ref=e33] [cursor=pointer]:
+                - /url: "#services"
+                - text: Find your next move
+                - generic [aria-hidden] [ref=e34]: ↓
+        - figure "Websites. Social campaigns. Connected growth." [ref=e35]:
+          - img "INDE campaign concept across a website, social media story and digital advertising display" [ref=e37]
+          - generic [ref=e38]: INDE / Digital campaign concept
+          - generic [ref=e39]:
+            - generic [ref=e40]: Websites. Social campaigns. Connected growth.
+            - generic [aria-hidden] [ref=e41]: ↗
+      - region [ref=e42]:
+        - generic [ref=e43]:
+          - generic [ref=e44]:
+            - paragraph [ref=e45]: The expertise
+            - heading "What’s your next move?" [level=2] [ref=e46]: What’s yournext move?
+          - paragraph [ref=e47]: A brand to define. Content to create. Growth to unlock. Choose where you want to begin.
+        - generic [ref=e48]:
+          - tablist "Explore INDE services" [ref=e49]:
+            - tab "Brand & strategy" [selected] [ref=e50] [cursor=pointer]
+            - tab "Creative & content" [ref=e52] [cursor=pointer]
+            - tab "Performance & growth" [ref=e54] [cursor=pointer]
+            - tab "AI & automation" [ref=e56] [cursor=pointer]
+          - tabpanel "Brand & strategy" [ref=e58]:
+            - generic [ref=e59]:
+              - paragraph [ref=e60]: Brand & strategy
+              - heading "Make your brand unmistakable." [level=3] [ref=e61]
+              - paragraph [ref=e62]: Positioning, identity and messaging that give your business a clear, consistent voice.
+              - paragraph [ref=e63]: Brand positioning / Brand identity / Messaging
+              - link "Explore strategy" [ref=e64] [cursor=pointer]:
+                - /url: /services/#brand-strategy
+                - text: Explore strategy
+                - generic [aria-hidden] [ref=e65]: ↗
+              - link "Build a brief for this service" [ref=e66] [cursor=pointer]:
+                - /url: /contact/?service=strategy
+                - text: Build a brief for this service
+                - generic [aria-hidden] [ref=e67]: →
+              - 'list "Brand & strategy: Understand, then Position, then Express" [ref=e68]':
+                - listitem [ref=e69]: Understand
+                - listitem [ref=e71]: Position
+                - listitem [ref=e73]: Express
+            - figure "Brand direction / Audience, positioning & identity" [ref=e75]:
+              - img "A brand strategy workspace connecting audience research, positioning, colours and typography" [ref=e77]
+      - region [ref=e79]:
+        - generic [ref=e80]:
+          - generic [ref=e81]:
+            - paragraph [ref=e82]: Inside the studio
+            - heading "Our thinking. Out in the world." [level=2] [ref=e83]: Our thinking.Out in the world.
+          - link "Explore the work" [ref=e84] [cursor=pointer]:
+            - /url: /work/
+            - text: Explore the work
+            - generic [aria-hidden] [ref=e85]: →
+        - link [ref=e86] [cursor=pointer]:
+          - /url: /work/inde-in-motion/
+          - 'img "INDE brand identity: the original orange symbol, navy wordmark, Manrope typeface and digital colour palette." [ref=e88]':
+            - generic [ref=e89]:
+              - generic [ref=e90]: INDE DIGITAL
+              - generic [ref=e91]: Brand system / Studio project
+            - paragraph [ref=e93]:
+              - text: Ideas Into
+              - strong [ref=e94]: Impact.
+            - generic [ref=e97]: Manrope / Aa Bb Cc
+          - generic [ref=e103]:
+            - paragraph [ref=e104]: INDE DIGITAL / Studio project
+            - heading "One mark. A world in motion." [level=3] [ref=e105]
+            - paragraph [ref=e106]: Our own identity, from a distinctive mark to a connected digital presence. A closer look at the system behind INDE.
+            - generic [ref=e107]:
+              - text: Inside the brand
+              - generic [aria-hidden] [ref=e108]: ↗
+      - region [ref=e109]:
+        - generic [ref=e110]:
+          - generic [ref=e111]:
+            - paragraph [ref=e112]: The way we work
+            - heading "From a good question to a useful outcome." [level=2] [ref=e113]: From a good questionto a useful outcome.
+          - paragraph [ref=e114]: One clear brief. Connected expertise.Room to learn and improve.
+        - generic [ref=e115]:
+          - article [ref=e116]:
+            - generic [ref=e117]: "01"
+            - heading "Find the signal" [level=3] [ref=e118]
+            - paragraph [ref=e119]: Understand the business, the audience and the opportunity.
+          - article [ref=e120]:
+            - generic [ref=e121]: "02"
+            - heading "Build the idea" [level=3] [ref=e122]
+            - paragraph [ref=e123]: Turn insight into a clear strategic and creative direction.
+          - article [ref=e124]:
+            - generic [ref=e125]: "03"
+            - heading "Make it move" [level=3] [ref=e126]
+            - paragraph [ref=e127]: Launch the campaigns, content, websites and systems.
+          - article [ref=e128]:
+            - generic [ref=e129]: "04"
+            - heading "Measure the impact" [level=3] [ref=e130]
+            - paragraph [ref=e131]: Track what matters. Learn from the result. Keep improving.
+      - region [ref=e132]:
+        - generic [ref=e133]:
+          - generic [ref=e134]:
+            - paragraph [ref=e135]: Thinking behind the work
+            - heading "Notes from INDE." [level=2] [ref=e136]
+          - link "All notes" [ref=e137] [cursor=pointer]:
+            - /url: /insights/
+            - text: All notes
+            - generic [aria-hidden] [ref=e138]: →
+        - generic [ref=e139]:
+          - link [ref=e140] [cursor=pointer]:
+            - /url: /insights/attention-is-a-start/
+            - img "Search and social advertising campaigns beside a mobile landing page for customer enquiries" [ref=e142]
+            - generic [ref=e143]:
+              - generic [ref=e144]:
+                - generic [ref=e145]: Strategy
+                - generic [ref=e146]: 1 min read
+              - heading "Attention is a start. What happens next?" [level=3] [ref=e147]
+              - paragraph [ref=e148]: A useful question to ask before the campaign brief.
+              - generic [ref=e149]:
+                - generic [ref=e150]: Read the note
+                - generic [aria-hidden] [ref=e151]: ↗
+          - link [ref=e152] [cursor=pointer]:
+            - /url: /insights/automate-friction/
+            - img "A person reviewing a CRM workspace with new enquiries, review and follow-up stages" [ref=e154]
+            - generic [ref=e155]:
+              - generic [ref=e156]:
+                - generic [ref=e157]: Systems
+                - generic [ref=e158]: 1 min read
+              - heading "Automate the friction. Keep the human." [level=3] [ref=e159]
+              - paragraph [ref=e160]: A practical place to begin with AI and automation.
+              - generic [ref=e161]:
+                - generic [ref=e162]: Read the note
+                - generic [aria-hidden] [ref=e163]: ↗
+          - link [ref=e164] [cursor=pointer]:
+            - /url: /insights/identity-that-moves/
+            - img "The original orange INDE symbol with Ideas Into Impact typography on navy" [ref=e166]:
+              - generic [ref=e167]:
+                - generic [ref=e168]: INDE DIGITAL
+                - generic [ref=e169]: Brand notes
+              - paragraph [ref=e171]:
+                - text: Ideas into
+                - strong [ref=e172]: Impact.
+              - generic [ref=e175]: A clear point of view.
+            - generic [ref=e181]:
+              - generic [ref=e182]:
+                - generic [ref=e183]: Identity
+                - generic [ref=e184]: 1 min read
+              - heading "An identity should move with you." [level=3] [ref=e185]
+              - paragraph [ref=e186]: Why a logo is only the beginning of a brand system.
+              - generic [ref=e187]:
+                - generic [ref=e188]: Read the note
+                - generic [aria-hidden] [ref=e189]: ↗
+      - region [ref=e190]:
+        - generic [ref=e191]:
+          - paragraph [ref=e192]: Good work starts with a conversation.
+          - heading "Your next move. Let’s make it." [level=2] [ref=e193]: Your next move.Let’s make it.
+          - link "Build your project brief" [ref=e194] [cursor=pointer]:
+            - /url: /contact/
+            - text: Build your project brief
+            - generic [aria-hidden] [ref=e195]: ↗
+    - contentinfo [ref=e198]:
+      - generic [ref=e199]:
+        - link "INDE DIGITAL home" [ref=e200] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e203]: INDE DIGITAL
+        - paragraph [ref=e204]: Ideas Into Impact.
+        - navigation "Footer navigation" [ref=e205]:
+          - link "Work" [ref=e206] [cursor=pointer]:
+            - /url: /work/
+          - link "Services" [ref=e207] [cursor=pointer]:
+            - /url: /services/
+          - link "About" [ref=e208] [cursor=pointer]:
+            - /url: /about/
+          - link "Insights" [ref=e209] [cursor=pointer]:
+            - /url: /insights/
+          - link "Contact" [ref=e210] [cursor=pointer]:
+            - /url: /contact/
+      - generic [ref=e211]:
+        - generic [ref=e212]: © 2026 INDE DIGITAL
+        - link "Brand system" [ref=e213] [cursor=pointer]:
+          - /url: /brand/
+          - text: Brand system ↗
+        - button "Motion off" [disabled] [ref=e214]
+        - link "Back to top ↑" [ref=e215] [cursor=pointer]:
+          - /url: "#main"
+  - alert [ref=e216]

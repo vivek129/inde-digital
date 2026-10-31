@@ -1,0 +1,132 @@
+- generic [ref=e3]:
+  - link "Skip to content" [ref=e4] [cursor=pointer]:
+    - /url: "#VPContent"
+  - banner:
+    - generic:
+      - generic:
+        - generic:
+          - link "ARIA ARIA" [ref=e6] [cursor=pointer]:
+            - /url: /
+            - img "ARIA" [ref=e7]
+            - generic [ref=e8]: ARIA
+          - generic [ref=e9]:
+            - button "Search" [ref=e12] [cursor=pointer]:
+              - generic [ref=e16]:
+                - generic [ref=e17]: Ctrl
+                - generic [ref=e18]: K
+            - navigation "Main Navigation" [ref=e19]:
+              - link "Guide" [ref=e21] [cursor=pointer]:
+                - /url: /guide/getting-started
+              - link "Payroll" [ref=e23] [cursor=pointer]:
+                - /url: /admin/payroll
+              - link "Administration" [ref=e25] [cursor=pointer]:
+                - /url: /admin/roles-and-access
+              - link "Reference" [ref=e27] [cursor=pointer]:
+                - /url: /reference/permissions
+            - switch "Switch to dark theme" [ref=e30] [cursor=pointer]
+  - generic [ref=e36]:
+    - generic [ref=e38]:
+      - generic [ref=e39]:
+        - heading "ARIA People ops that actually moves." [level=1] [ref=e40]:
+          - generic [ref=e41]: ARIA
+          - generic [ref=e42]: People ops that actually moves.
+        - paragraph [ref=e43]: Leave, payroll, and talent — locked in, dialed up, ready before Monday hits.
+        - generic [ref=e44]:
+          - link "Get started" [ref=e46] [cursor=pointer]:
+            - /url: /guide/getting-started
+          - link "Roles & Access" [ref=e48] [cursor=pointer]:
+            - /url: /admin/roles-and-access
+      - img "ARIA" [ref=e52]
+    - generic [ref=e55]:
+      - link [ref=e57] [cursor=pointer]:
+        - /url: /guide/dashboard
+        - article [ref=e58]:
+          - heading "For everyone" [level=2] [ref=e59]
+          - paragraph [ref=e60]: Book leave, check in and out, read your payslips and raise tickets from the dashboard or your phone.
+          - paragraph [ref=e62]: Your dashboard
+      - link [ref=e65] [cursor=pointer]:
+        - /url: /guide/approvals
+        - article [ref=e66]:
+          - heading "For managers" [level=2] [ref=e67]
+          - paragraph [ref=e68]: Approve leave and regularization for your team — from the web, or straight from the approvals inbox.
+          - paragraph [ref=e70]: Handling approvals
+      - link [ref=e73] [cursor=pointer]:
+        - /url: /admin/roles-and-access
+        - article [ref=e74]:
+          - heading "For administrators" [level=2] [ref=e75]
+          - paragraph [ref=e76]: Build roles that carry both permissions and a data scope, so "Plant HR — Hyderabad" sees only Hyderabad.
+          - paragraph [ref=e78]: Roles & Access
+    - generic [ref=e82]:
+      - heading [level=2] [ref=e83]:
+        - text: New in this release
+        - link "Permalink to \"New in this release\"" [ref=e84] [cursor=pointer]:
+          - /url: "#new-in-this-release"
+          - text: "#"
+      - paragraph [ref=e85]: Most of the product now has a screen. Work that previously had to be done by an administrator with database access — setting up pay, managing users and roles, configuring shifts and leave policy — is done in the portal.
+      - heading [level=3] [ref=e86]:
+        - text: Payroll can be set up and run end to end
+        - link "Permalink to \"Payroll can be set up and run end to end\"" [ref=e87] [cursor=pointer]:
+          - /url: "#payroll-can-be-set-up-and-run-end-to-end"
+          - text: "#"
+      - paragraph [ref=e88]:
+        - text: Build your
+        - strong [ref=e89]: salary components
+        - text: ", give each employee a dated"
+        - strong [ref=e90]: salary structure
+        - text: ", then create and run payroll — all from"
+        - strong [ref=e91]: Payroll › Salary setup
+        - text: and
+        - strong [ref=e92]: Payroll › Payroll runs
+        - text: . Before computing, a readiness check names anyone who has no salary structure, because an employee without one is skipped silently. There are also
+        - strong [ref=e93]: Reports
+        - text: (year-to-date, salary register, and month-on-month variance with the reason for each change) and
+        - strong [ref=e94]: Arrears
+        - text: for back pay.
+      - heading [level=3] [ref=e95]:
+        - text: Everyone has a home
+        - link "Permalink to \"Everyone has a home\"" [ref=e96] [cursor=pointer]:
+          - /url: "#everyone-has-a-home"
+          - text: "#"
+      - paragraph [ref=e97]:
+        - strong [ref=e98]: My profile
+        - text: collects your own details, payslips, leave balance and attendance in one place.
+        - strong [ref=e99]: Inbox
+        - text: carries your notifications, and
+        - strong [ref=e100]: Approvals
+        - text: shows what is waiting on you.
+      - heading [level=3] [ref=e101]:
+        - text: Administrators no longer need the database
+        - link "Permalink to \"Administrators no longer need the database\"" [ref=e102] [cursor=pointer]:
+          - /url: "#administrators-no-longer-need-the-database"
+          - text: "#"
+      - paragraph [ref=e103]: Members, roles and scopes, organization settings, approval workflows, biometric devices, integrations, the audit log and billing all have screens.
+      - heading [level=3] [ref=e104]:
+        - text: Roles carry both permissions and a data scope
+        - link "Permalink to \"Roles carry both permissions and a data scope\"" [ref=e105] [cursor=pointer]:
+          - /url: "#roles-carry-both-permissions-and-a-data-scope"
+          - text: "#"
+      - paragraph [ref=e106]: "A role is two things:"
+      - table [ref=e107]:
+        - rowgroup [ref=e108]:
+          - row [ref=e109]:
+            - columnheader [ref=e110]
+            - columnheader [ref=e111]
+        - rowgroup [ref=e112]:
+          - row [ref=e113]:
+            - cell [ref=e114]:
+              - strong [ref=e115]: Permissions
+            - cell [ref=e116]:
+              - text: What the role may
+              - emphasis [ref=e117]: do
+              - text: — view employees, run payroll, approve leave.
+          - row [ref=e118]:
+            - cell [ref=e119]:
+              - strong [ref=e120]: Data scope
+            - cell [ref=e121]:
+              - emphasis [ref=e122]: Whose
+              - text: records it may do that to — only their own, their team, a department, a site, a legal entity, or the whole organization.
+      - paragraph [ref=e123]:
+        - text: That combination is what lets you hand someone real responsibility without handing them the whole company. See
+        - link "Creating a scoped role" [ref=e124] [cursor=pointer]:
+          - /url: /admin/scoped-role-walkthrough
+        - text: for a worked example.
