@@ -1,7 +1,7 @@
 export const nav = [
-  { href: '/work/', label: 'Work' },
   { href: '/services/', label: 'Services' },
-  { href: '/about/', label: 'About' },
+  { href: '/work/', label: 'Work' },
+  { href: '/about/', label: 'The studio' },
   { href: '/insights/', label: 'Insights' },
   { href: '/contact/', label: 'Contact' },
 ];

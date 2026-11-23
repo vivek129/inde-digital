@@ -1,18 +1,51 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { caseStudies } from '../../../content';
 import { Arrow } from '../../../ui';
-import { IdentityShowcase } from '../../../components/site/ServiceVisual';
+import { BrandBoard, PageIntro } from '../../../components/site/StudioParts';
 
-export const metadata: Metadata = { title: { absolute: 'Work | INDE DIGITAL' } };
-
+export const metadata: Metadata = {
+  title: { absolute: 'Studio Work | INDE DIGITAL' },
+};
 export default function WorkPage() {
-  const study = caseStudies.find(item => item.published) ?? caseStudies[0];
-  return <>
-    <header className="intro"><p className="eyebrow">Inside the studio</p><h1>Thinking made visible.</h1><p className="lede">A closer look at how an idea becomes a brand system. Starting with our own.</p></header>
-    <section className="band studio-project" aria-label="INDE studio project">
-      <Link className="study" href={`/work/${study.slug}/`}><div className="study-visual"><IdentityShowcase /></div><div className="study-copy"><p className="kicker">INDE DIGITAL / Studio project</p><h2>{study.title}</h2><p>Positioning, a distinctive identity and a responsive website. Explore the thinking and the details behind the INDE system.</p><span className="text-link">Explore the project <Arrow diagonal /></span></div></Link>
-      <div className="studio-project-details"><div><p className="eyebrow">What we made</p><ul className="chips"><li>Brand identity</li><li>Website</li><li>Asset library</li></ul></div><div><p>This is our own studio project, currently in development. It brings together the same strategy, creative and digital thinking we apply to a brief.</p><Link className="text-link" href="/contact/">Have a project in mind? <Arrow /></Link></div></div>
-    </section>
-  </>;
+  return (
+    <>
+      <PageIntro
+        label="Studio work"
+        title={
+          <>
+            A point of view.
+            <br />
+            <span className="nd-accent">Put into practice.</span>
+          </>
+        }
+        copy="Explore the INDE identity project: the strategy, visual system and digital experience we are building for our own studio."
+      />
+      <section className="nd-work-index nd-wrap">
+        <Link className="nd-featured-work" href="/work/inde-in-motion/">
+          <BrandBoard />
+          <div className="nd-work-caption">
+            <div>
+              <p className="nd-eyebrow">
+                INDE DIGITAL / STUDIO PROJECT IN DEVELOPMENT
+              </p>
+              <h2>One mark. A world of possibilities.</h2>
+            </div>
+            <span className="nd-round-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </div>
+        </Link>
+        <div className="nd-work-summary">
+          <p>Brand identity · Digital experience · Asset system</p>
+          <p>
+            Our own brand is the starting point. This study shows the work
+            developed so far, and the thinking behind it.
+          </p>
+          <Link href="/work/inde-in-motion/" className="nd-text-link">
+            Read the studio project <Arrow />
+          </Link>
+        </div>
+      </section>
+    </>
+  );
 }

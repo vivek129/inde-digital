@@ -1,3 +1,20 @@
+# Verification — 24 November 2026
+
+## Connected studio redesign (current)
+
+- Rebuilt the homepage and all public content routes around clear service discovery. Four services are visible, each with a business challenge, matching 3D illustration, description and detail link. Service details connect to the correctly preselected project brief.
+- Replaced the previous live site override stylesheets with `src/website.css`. The owner-facing brand guide remains separate. The original logo silhouette, Manrope and INDE palette are preserved.
+- Generated five cohesive assets with built-in ImageGen, inspected each original and optimized them into WebP: 211,088 bytes total. Original PNGs and the full prompt manifest are in `source-assets/generated/connected-studio/`.
+- `verify-connected-studio.js` failed against the previous homepage, then passed against the replacement: new headline, visible services, interactive journey and service→detail→brief navigation.
+- `verify-connected-layouts.js` passed on production: 50 layouts across 10 public routes at 1440, 1024, 768, 390 and 320px. One H1 per page, no document overflow, no nested anchors, no literal HTML in text, and decoded images. Mobile keyboard menu order/Escape recovery, same-page logo dismissal, 667×320 menu bounds, native FAQs and JavaScript-disabled navigation/services also passed. No captured page errors.
+- `verify-connected-behavior.js` passed on production: four actual service journeys; all three demo stages using keyboard input; FAQ keyboard interaction; unknown service handling; required/email validation; explicit draft save/reload/restore/delete; review focus; downloaded brief contents; edit retention; article navigation and contents links. No captured console or page errors in those flows.
+- `verify-connected-motion.js` passed on production: no 3D canvas before opt-in; live animation verified with different canvas screenshots; identical screenshots under reduced motion; live OS preference changes; off-screen pause/resume; clean teardown; unsupported-WebGL feedback with retained image and working services.
+- Review found a WebGL lifecycle bug. `verify-3d-lifecycle.js` reproduced false failure on normal closure. The scene now removes the context-loss listener and cancels readiness RAF before renderer disposal. The test passes for closure and immediate reopening on production.
+- Production build passed after retrying the framework's security notice. TypeScript passed. Next.js 16.4.2 reports a known security vulnerability; upgrade before public deployment. R3F emits a Three.Clock deprecation warning from its installed dependency; no WebGL runtime error was captured in the tested scene flows.
+- Final screenshots are `connected-home-preview.png`, `connected-mobile-preview.png`, `connected-home-desktop.png`, `connected-home-mobile.png`, and `connected-{services,about,work,insights,contact,article}-{1440,390}.png` in `output/playwright/`.
+- Contact delivery remains unconfigured. Local actions never claim that an enquiry was sent. No public deployment was performed.
+
+Earlier verification below records superseded designs and scripts.
 # Verification — 22 October 2026
 
 ## Complete site experience revision

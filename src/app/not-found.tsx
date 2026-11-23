@@ -1,29 +1,27 @@
-import type { Metadata } from 'next';
-import { SiteFooter, SiteHeader } from '../components/site/SiteFrame';
+import Link from 'next/link';
+import { SiteFrame } from '../components/site/SiteFrame';
 import { Arrow, Mark } from '../ui';
-
-export const metadata: Metadata = {
-  title: { absolute: 'Page not found | INDE DIGITAL' },
-};
-
 export default function NotFound() {
   return (
-    <>
-      <title>Page not found | INDE DIGITAL</title>
-      <SiteHeader />
-      <main className="page miss" id="main">
+    <SiteFrame>
+      <section className="nd-not-found nd-wrap">
         <Mark />
-        <p className="eyebrow">404 / An unexpected detour</p>
+        <p className="nd-eyebrow">404 / A small detour</p>
         <h1>
-          This page
+          This page has
           <br />
-          is not on the map.
+          moved out of view.
         </h1>
-        <a className="button primary" href="/">
-          Back to the homepage <Arrow />
-        </a>
-      </main>
-      <SiteFooter />
-    </>
+        <p>Try the homepage or explore the services to find your way.</p>
+        <div>
+          <Link href="/" className="nd-button">
+            Back to the homepage <Arrow />
+          </Link>
+          <Link href="/services/" className="nd-text-link">
+            Explore services <Arrow />
+          </Link>
+        </div>
+      </section>
+    </SiteFrame>
   );
 }

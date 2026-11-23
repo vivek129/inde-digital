@@ -4,10 +4,7 @@ import '../styles.css';
 import '../sections.css';
 import '../brand.css';
 import '../refinements.css';
-import '../site.css';
-import '../service-visuals.css';
-import '../service-showcase.css';
-import '../insights.css';
+import '../website.css';
 import { MotionProvider } from '../components/site/motion';
 
 const manrope = localFont({
@@ -33,7 +30,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={manrope.variable} data-scroll-behavior="smooth">
       <body>

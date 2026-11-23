@@ -1,18 +1,103 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { services } from '../../../content';
-import { ServiceVisual } from '../../../components/site/ServiceVisual';
-import { ConnectedJourney } from '../../../components/site/ServiceDiagram';
+import { Arrow } from '../../../ui';
+import {
+  PageIntro,
+  ServiceArtwork,
+} from '../../../components/site/StudioParts';
+import { serviceStories } from '../../../components/site/studio-content';
+import { JourneyDemo } from '../../../components/site/JourneyDemo';
 
-export const metadata: Metadata = { title: { absolute: 'Services | INDE DIGITAL' } };
+export const metadata: Metadata = {
+  title: { absolute: 'Services | INDE DIGITAL' },
+};
 
 export default function ServicesPage() {
-  return <>
-    <header className="intro"><p className="eyebrow">What we do</p><h1>Build the brand.<br />Connect the growth.</h1><p className="lede">Brand strategy, creative content, performance marketing and AI automation. Start with one practice, or connect them around your business challenge.</p></header>
-    <nav className="service-index" aria-label="Jump to a service">{services.map((service, index) => <a href={`#${service.id}`} key={service.key}><span className="service-index-num" aria-hidden="true">0{index + 1}</span><span>{service.title}</span><span aria-hidden="true">↓</span></a>)}</nav><section className="band service-details" aria-label="INDE services">{services.map((service, index) => <article id={service.id} className={`service-detail service-detail-${service.key}`} key={service.key}><div className="service-detail-copy" data-reveal><p className="eyebrow"><span aria-hidden="true">0{index + 1} / </span>{service.title}</p><h2>{service.statement}</h2><p>{service.description}</p><h3>What we can help with</h3><ul className="service-item-list">{service.items.map(item => <li key={item}>{item}</li>)}</ul><div className="deliverable-note"><span>What we make</span><p>{service.deliverable}</p></div><Link className="text-link" href={`/contact/?service=${service.key}`}>Talk to us about {service.key === 'growth' ? 'growth' : service.key} <span aria-hidden="true">↗</span></Link></div><div className="service-detail-visual" data-reveal><ServiceVisual kind={service.key} /><p className="service-visual-caption">{service.key === 'strategy' ? 'A strategy workspace: audience, positioning and a visual identity.' : service.key === 'creative' ? 'Campaign concept: social content, digital design and video.' : service.key === 'growth' ? 'Campaign workspace: search, social and an enquiry landing page.' : 'A CRM workspace connecting new enquiries, review and follow-up.'}</p></div></article>)}</section>
-    <section className="band connection-band"><div className="band-head"><div><p className="eyebrow">Better connected</p><h2>One plan.<br />Connected delivery.</h2></div><p>Each practice solves a different part of the journey. The strongest connection starts with a clear brief.</p></div><ConnectedJourney /></section>
-  </>;
+  return (
+    <>
+      <PageIntro
+        label="Our expertise"
+        title={
+          <>
+            The right expertise.
+            <br />
+            <span className="nd-accent">Around your ambition.</span>
+          </>
+        }
+        copy="A sharper brand. Better creative. More qualified enquiries. Less friction. Start with what your business needs to change."
+      />
+      <div className="nd-services-layout nd-wrap">
+        <nav className="nd-service-nav" aria-label="Jump to a service">
+          <span>EXPLORE THE SERVICES</span>
+          {services.map((service) => (
+            <a href={`#${service.id}`} key={service.key}>
+              {service.title}
+              <Arrow diagonal />
+            </a>
+          ))}
+          <Link href="/contact/" className="nd-service-nav-help">
+            Not sure where to start? <Arrow />
+          </Link>
+        </nav>
+        <div className="nd-service-details">
+          {services.map((service) => (
+            <section
+              id={service.id}
+              className="nd-service-detail"
+              key={service.key}
+              aria-labelledby={`heading-${service.key}`}
+            >
+              <div className="nd-detail-top">
+                <p className="nd-eyebrow">{service.title}</p>
+                <h2 id={`heading-${service.key}`}>
+                  {serviceStories[service.key].headline}
+                </h2>
+                <p>{service.description}</p>
+              </div>
+              <ServiceArtwork
+                kind={service.key}
+                sizes="(max-width: 900px) 100vw, 65vw"
+              />
+              <div className="nd-detail-included">
+                <div>
+                  <h3>How we can help</h3>
+                  <ul>
+                    {service.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h3>What you leave with</h3>
+                  <p>{service.deliverable}</p>
+                  <p className="nd-detail-outcome">
+                    {serviceStories[service.key].outcome}
+                  </p>
+                  <Link
+                    className="nd-button"
+                    href={`/contact/?service=${service.key}`}
+                  >
+                    {serviceStories[service.key].linkLabel}
+                    <Arrow diagonal />
+                  </Link>
+                </div>
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+      <section className="nd-connection">
+        <div className="nd-section nd-wrap">
+          <p className="nd-eyebrow">Better together</p>
+          <h2 className="nd-connection-heading">
+            Different disciplines.
+            <br />
+            The same direction.
+          </h2>
+          <JourneyDemo />
+        </div>
+      </section>
+    </>
+  );
 }
-
-
-

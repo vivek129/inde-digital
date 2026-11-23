@@ -3,75 +3,112 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { caseStudies } from '../../../../content';
 import { Arrow } from '../../../../ui';
-import { SpecimenScene } from '../../../../components/site/scenes';
-import { BrandImage } from '../../../../components/site/BrandImage';
+import { BrandBoard, PageIntro } from '../../../../components/site/StudioParts';
 
 type Params = { slug: string };
-
 export function generateStaticParams() {
-  return caseStudies.filter((study) => study.published).map((study) => ({ slug: study.slug }));
+  return caseStudies
+    .filter((study) => study.published)
+    .map((study) => ({ slug: study.slug }));
 }
-
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const study = caseStudies.find((item) => item.slug === slug);
-  return { title: { absolute: study ? `${study.title} | INDE DIGITAL` : 'Work | INDE DIGITAL' } };
+  return {
+    title: {
+      absolute: study
+        ? `${study.title} | INDE DIGITAL`
+        : 'Studio work | INDE DIGITAL',
+    },
+  };
 }
-
-const fields = [
-  ['The challenge', 'challenge'],
-  ['The insight', 'insight'],
-  ['The idea', 'idea'],
-  ['The execution', 'execution'],
-  ['The result', 'results'],
-  ['The impact', 'impact'],
-] as const;
-
-export default async function WorkStudyPage({ params }: { params: Promise<Params> }) {
+export default async function WorkStudyPage({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
   const { slug } = await params;
-  const study = caseStudies.find((item) => item.slug === slug && item.published);
+  const study = caseStudies.find(
+    (item) => item.slug === slug && item.published,
+  );
   if (!study) notFound();
-
   return (
     <>
-      <header className="intro">
-        <p className="eyebrow">{study.client} / {study.kind === 'studio' ? 'Studio project' : 'Client project'}</p>
-        <h1>{study.title}</h1>
-        <p className="lede">{study.idea}</p>
-      </header>
-      <section className="band">
-        <div className="split">
-          <div className="creative-slot">
-            <BrandImage image="hero" />
-          </div>
-          <div className="creative-slot">
-            <SpecimenScene />
-          </div>
+      <PageIntro
+        label="INDE DIGITAL / Studio identity"
+        title={
+          <>
+            One mark.
+            <br />
+            <span className="nd-accent">A world of possibilities.</span>
+          </>
+        }
+        copy="Turning a flowing handwritten symbol into a clear, consistent identity for a connected digital studio."
+        breadcrumb={{ href: '/work/', label: 'All studio work' }}
+      />
+      <div className="nd-case-cover nd-wrap">
+        <BrandBoard />
+      </div>
+      <div className="nd-case-facts nd-wrap">
+        <div>
+          <span>PROJECT</span>
+          <p>INDE’s own studio identity</p>
         </div>
-      </section>
-      <article className="band article study-article">
-        <div className="study-dossier">
-          {fields.map(([label, key], index) => (
-            <section key={key} className="dossier-card">
-              <span className="dossier-index" aria-hidden="true">0{index + 1}</span>
-              <h2>{label}</h2>
-              <p>{study[key]}</p>
-            </section>
-          ))}
+        <div>
+          <span>DISCIPLINES</span>
+          <p>Strategy, brand & digital design</p>
         </div>
-        <section className="study-deliverables">
-          <h2>What we built</h2>
-          <ul className="chips">
+        <div>
+          <span>STATUS</span>
+          <p>In development</p>
+        </div>
+      </div>
+      <article className="nd-case-story nd-wrap">
+        <section>
+          <p className="nd-eyebrow">The challenge</p>
+          <h2>
+            Keep the character.
+            <br />
+            Build the system.
+          </h2>
+          <p>
+            {study.challenge} The identity needed to work just as clearly in a
+            proposal, a campaign and a small mobile screen.
+          </p>
+        </section>
+        <section>
+          <p className="nd-eyebrow">The idea</p>
+          <h2>An idea with somewhere to go.</h2>
+          <p>
+            {study.insight} FLOW connects that character to a practical system:
+            clear typography, purposeful colour, usable layouts and motion that
+            directs attention.
+          </p>
+        </section>
+        <section>
+          <p className="nd-eyebrow">The work</p>
+          <h2>More than a logo.</h2>
+          <ul>
             {study.built.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-        </section>
-        <p className="article-footer-link">
-          <Link className="text-link" href="/brand/">
-            Explore the brand system <Arrow />
+          <Link className="nd-text-link" href="/brand/">
+            Open the brand system <Arrow diagonal />
           </Link>
-        </p>
+        </section>
+        <section>
+          <p className="nd-eyebrow">Where it stands</p>
+          <h2>A foundation to build on.</h2>
+          <p>
+            {study.results} Commercial performance has not been measured; this
+            is a record of the identity and digital work so far.
+          </p>
+        </section>
       </article>
     </>
   );
