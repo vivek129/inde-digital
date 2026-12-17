@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
-import '../styles.css';
-import '../sections.css';
-import '../brand.css';
-import '../refinements.css';
+import '../sections/stay-in-the-loop/style.css';
+import '../resources.css';
 import '../website.css';
 import { MotionProvider } from '../components/site/motion';
 
@@ -15,17 +13,17 @@ const manrope = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: 'INDE DIGITAL | Ideas Into Impact — Digital Growth, Creative & AI',
+    default: 'INDE Digital | Brand, Marketing, Custom Software & AI',
     template: '%s',
   },
   description:
-    'INDE DIGITAL combines strategy, creative, performance marketing and AI-powered automation to turn ideas into measurable digital growth.',
+    'INDE Digital builds brands, runs campaigns and develops custom software, AI agents and automation for business teams.',
   robots: { index: false, follow: false },
   icons: { icon: '/brand-assets/favicon.svg' },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0B2347',
+  themeColor: '#fcf9f7',
   width: 'device-width',
   initialScale: 1,
 };

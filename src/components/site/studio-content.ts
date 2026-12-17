@@ -51,9 +51,9 @@ export const serviceStories: Record<
 
 export const studioFaqs = [
   {
-    question: 'Do we need all four services?',
+    question: 'Can we start with just one service?',
     answer:
-      'No. Start with the challenge you need to solve. That might be a brand identity, a campaign, a website or a single workflow. We connect other services only when they support the brief.',
+      'Yes. Start with the challenge you need to solve. That might be a brand identity, a campaign, a website or a single workflow. We connect other services only when they support the brief.',
   },
   {
     question: 'Can you work with our existing brand or team?',
@@ -66,8 +66,8 @@ export const studioFaqs = [
       'A business goal and some context are enough to begin. Share what you want to change, who you need to reach and any timing constraints. You do not need a polished brief.',
   },
   {
-    question: 'How do you use AI in the work?',
+    question: 'How do we know which kind of automation we need?',
     answer:
-      'We use AI where it can assist a useful task: content exploration, lead qualification, reporting or repetitive hand-offs. The workflow, review points and human responsibilities are defined around the project.',
+      'Use business automation for predictable steps like sending a reminder after a booking. AI automation can interpret a free-form email. An AI agent can ask follow-up questions, check availability and book a slot with permission.',
   },
 ];

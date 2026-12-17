@@ -1,29 +1,16 @@
 import type { Metadata } from 'next';
-import { insights } from '../../../content';
-import { InsightCards } from '../../../components/site/InsightCards';
-import { PageIntro } from '../../../components/site/StudioParts';
+import { Intro, NotesIndex } from '../../../components/site/Editorial';
+
 export const metadata: Metadata = {
-  title: { absolute: 'Insights | INDE DIGITAL' },
+  title: { absolute: 'Insights | INDE Digital' },
 };
+
 export default function InsightsPage() {
   return (
     <>
-      <PageIntro
-        label="The studio notebook"
-        title={
-          <>
-            Useful thoughts.
-            <br />
-            <span className="nd-accent">For the next decision.</span>
-          </>
-        }
-        copy="Perspectives on building brands, making better digital experiences and connecting the work behind them."
-      />
-      <section
-        className="nd-insights-index nd-wrap"
-        aria-label="Articles from INDE"
-      >
-        <InsightCards notes={insights} headingLevel="h2" />
+      <Intro title="Notes from the studio">Short reads for anyone planning a campaign, refreshing a logo or sorting out a busy inbox.</Intro>
+      <section className="ed-wrap ed-section ed-reading-index" aria-label="All insights">
+        <NotesIndex />
       </section>
     </>
   );

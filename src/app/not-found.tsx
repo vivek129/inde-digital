@@ -1,27 +1,14 @@
-import Link from 'next/link';
 import { SiteFrame } from '../components/site/SiteFrame';
-import { Arrow, Mark } from '../ui';
+import { Action, Intro } from '../components/site/Editorial';
+
 export default function NotFound() {
   return (
     <SiteFrame>
-      <section className="nd-not-found nd-wrap">
-        <Mark />
-        <p className="nd-eyebrow">404 / A small detour</p>
-        <h1>
-          This page has
-          <br />
-          moved out of view.
-        </h1>
-        <p>Try the homepage or explore the services to find your way.</p>
-        <div>
-          <Link href="/" className="nd-button">
-            Back to the homepage <Arrow />
-          </Link>
-          <Link href="/services/" className="nd-text-link">
-            Explore services <Arrow />
-          </Link>
-        </div>
-      </section>
+      <Intro label="404" title="Page not found">Check the address, or choose where to go next.</Intro>
+      <div className="ed-wrap ed-actions ed-not-found-actions">
+        <Action href="/">Go to the homepage</Action>
+        <Action href="/services/" quiet>Explore services</Action>
+      </div>
     </SiteFrame>
   );
 }

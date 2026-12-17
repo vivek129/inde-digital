@@ -1,101 +1,48 @@
 import type { Metadata } from 'next';
-import {
-  PageIntro,
-  ProcessSteps,
-  SectionHeading,
-} from '../../../components/site/StudioParts';
-import { GrowthHero } from '../../../components/site/GrowthHero';
+import { Action, Intro } from '../../../components/site/Editorial';
+import { StudioAnimation } from '../../../components/site/StudioAnimation';
+import '../../../inner.css';
 
 export const metadata: Metadata = {
-  title: { absolute: 'The Studio | INDE DIGITAL' },
+  title: { absolute: 'About the Studio | INDE Digital' },
+  description: 'Meet INDE Digital, an independent studio for brand design, campaigns, custom software and AI automation. See how we approach a brief and work with your team.',
 };
 
 export default function AboutPage() {
   return (
     <>
-      <PageIntro
-        label="The thinking behind INDE"
-        title={
-          <>
-            Independent minds.
-            <br />
-            <span className="nd-accent">Connected by the work.</span>
-          </>
-        }
-        copy="We bring brand strategy, creative production, performance marketing and purposeful automation around one brief."
-      />
-      <section className="nd-about-intro nd-wrap">
-        <GrowthHero />
-        <div className="nd-about-copy" data-reveal>
-          <p className="nd-eyebrow">Why INDE exists</p>
-          <h2>
-            Good ideas need
-            <br />
-            good follow-through.
-          </h2>
-          <p>
-            A brand can look right and still say very little. A campaign can get
-            attention and still leave people wondering what to do next.
-          </p>
-          <p>
-            INDE connects the pieces: a clear position, work that earns
-            attention, a considered digital experience and systems that keep the
-            conversation moving.
-          </p>
-          <p>
-            We start with the business challenge. Then bring the disciplines it
-            actually needs.
-          </p>
-        </div>
-      </section>
-      <section className="nd-section nd-wrap">
-        <SectionHeading
-          label="Our way of working"
-          title={
-            <>
-              Clear thinking.
-              <br />
-              Then considered action.
-            </>
-          }
-          copy="A practical process that gives the work direction—and leaves room to learn."
-        />
-        <ProcessSteps />
-      </section>
-      <section className="nd-principles">
-        <div className="nd-wrap nd-section">
-          <SectionHeading
-            label="What guides the work"
-            title="Useful beats complicated."
-          />
-          <div className="nd-principle-grid">
-            <article>
-              <span>Clarity</span>
-              <h3>Know what we’re solving.</h3>
-              <p>
-                Agree on the audience, the business goal and the next useful
-                action before deciding what to make.
-              </p>
-            </article>
-            <article>
-              <span>Connection</span>
-              <h3>Make the hand-offs work.</h3>
-              <p>
-                Keep the promise consistent from the first impression to the
-                website, the enquiry and the follow-up.
-              </p>
-            </article>
-            <article>
-              <span>Judgment</span>
-              <h3>Put people in the right places.</h3>
-              <p>
-                Use tools and AI to support the work. Keep context, creative
-                decisions and meaningful review in human hands.
-              </p>
-            </article>
+      <Intro label="About the studio" title="Hello, we’re INDE.">
+        We’re an independent digital studio. We design brands, run campaigns and build custom software, AI agents and automated workflows.
+      </Intro>
+      <div className="ed-wrap">
+        <StudioAnimation />
+        <section className="studio-story ed-section">
+          <h2>Bring us the messy version.</h2>
+          <div>
+            <p>“We’re getting enquiries, but half of them go unanswered.” That’s enough for a first conversation.</p>
+            <p>We’ll follow an enquiry from the ad to the inbox with you. Sometimes the fix is as small as sending each request straight to the person who can answer it. Other times, we’ll find the offer itself needs a rethink.</p>
+            <p>That’s why we bring design, marketing and software development together. We can work on the part that actually needs attention.</p>
+            <Action href="/services/" quiet>Explore our services</Action>
           </div>
-        </div>
-      </section>
+        </section>
+        <section className="studio-process" aria-labelledby="process-heading">
+          <h2 id="process-heading">Working together</h2>
+          <ol>
+            <li>
+              <h3>Set the brief</h3>
+              <p>We’ll ask about your customers, your deadline and what you’ve tried. Together we’ll decide what to make, who signs off and how to tell if it worked.</p>
+            </li>
+            <li>
+              <h3>See it take shape</h3>
+              <p>You’ll see an early idea while it’s still easy to change. We’ll use your feedback to refine the direction before we produce the full set of materials.</p>
+            </li>
+            <li>
+              <h3>Take the reins</h3>
+              <p>We’ll walk you through what we’ve made, from editing a template to checking a campaign report or handling an unusual enquiry.</p>
+            </li>
+          </ol>
+        </section>
+      </div>
     </>
   );
 }

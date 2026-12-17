@@ -1,83 +1,99 @@
 'use client';
+
 import { useEffect, useRef, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { useMotion } from './motion';
 
+const reveals = [
+  '.ed-service-index > li', '.ed-notes > li', '.studio-process li',
+  '.studio-practice > div', '.studio-story', '.ed-work-feature', '.ed-case-gallery',
+  '.ed-intro', '.studio-shortcuts', '.ed-contact-intro', '.ed-article-copy > section', '.questions > details', '.ed-brand-part',
+].join(', ');
+
 export function SiteMotion({ children }: { children: ReactNode }) {
   const scope = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const { enabled, ready } = useMotion();
+  const { enabled } = useMotion();
+
   useEffect(() => {
-    if (!enabled || !ready) return;
+    if (!enabled) return;
     let disposed = false;
     let cleanup: (() => void) | undefined;
+
     async function setup() {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([
         import('gsap'),
         import('gsap/ScrollTrigger'),
       ]);
-      if (disposed || !scope.current) return;
-      gsap.registerPlugin(ScrollTrigger);
       const root = scope.current;
-      const media = gsap.matchMedia();
-      media.add(
-        '(prefers-reduced-motion: no-preference)',
-        () => {
-          const select = gsap.utils.selector(root);
-          if (select('[data-hero-line]').length) {
-            gsap
-              .timeline({ defaults: { ease: 'power3.out' } })
-              .from(
-                select('[data-hero-line]'),
-                { y: 28, opacity: 0, duration: 0.8, stagger: 0.12 },
-                0,
-              )
-              .from(
-                select('[data-hero-copy]'),
-                { y: 16, opacity: 0, duration: 0.65, stagger: 0.08 },
-                0.2,
-              )
-              .from(
-                select('[data-hero-art]'),
-                { y: 22, opacity: 0, duration: 1 },
-                0.1,
-              );
-          }
-          gsap.utils
-            .toArray<HTMLElement>('[data-reveal]', root)
-            .forEach((element) => {
-              gsap.from(element, {
-                y: 20,
-                opacity: 0,
-                duration: 0.65,
-                ease: 'power2.out',
-                scrollTrigger: {
-                  trigger: element,
-                  start: 'top 94%',
-                  once: true,
-                },
-              });
-            });
-          const refresh = () => ScrollTrigger.refresh();
-          window.addEventListener('load', refresh);
-          void document.fonts.ready.then(() => {
-            if (!disposed) refresh();
+      if (disposed || !root) return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      const context = gsap.context(() => {
+        const targets = Array.from(root.querySelectorAll<HTMLElement>(reveals));
+        // Keep the scroll targets stationary while their contents move.
+        const tops = targets.map(element => element.getBoundingClientRect().top);
+        let column = 0;
+        targets.forEach((element, index) => {
+          column = tops[index] === tops[index - 1] ? column + 1 : 0;
+          const entrance = gsap.fromTo(element,
+            { opacity: 0.3, y: 38 },
+            {
+              opacity: 1, y: 0, duration: 0.85, delay: column * 0.08,
+              ease: 'power3.out', paused: true, immediateRender: false,
+              clearProps: 'transform,opacity',
+            },
+          );
+          ScrollTrigger.create({
+            trigger: element,
+            start: 'top bottom',
+            end: 'bottom top',
+            animation: entrance,
+            toggleActions: 'restart complete restart complete',
           });
-          return () => window.removeEventListener('load', refresh);
-        },
-        root,
-      );
-      cleanup = () => media.revert();
+        });
+
+        // Follow the scroll position even during slow scrolling and repeat visits.
+        root.querySelectorAll<HTMLElement>('.studio-practice').forEach((panel, index) => {
+          const image = panel.querySelector('img');
+          if (!image) return;
+          const tilt = index % 2 ? 6 : -6;
+          gsap.fromTo(image,
+            { yPercent: 12, rotation: tilt, scale: 0.86 },
+            {
+              yPercent: -10, rotation: -tilt / 2, scale: 1.04, ease: 'none',
+              scrollTrigger: {
+                trigger: panel,
+                start: 'top bottom', end: 'bottom top', scrub: 0.45,
+              },
+            },
+          );
+        });
+      }, root);
+
+      // Accordions and late-loading fonts can move the remaining triggers.
+      let frame = 0;
+      const observer = new ResizeObserver(() => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+      });
+      observer.observe(root);
+      cleanup = () => {
+        observer.disconnect();
+        cancelAnimationFrame(frame);
+        context.revert();
+      };
     }
-    void setup().catch(() => cleanup?.());
+
+    void setup().catch(error => {
+      cleanup?.();
+      console.error('Unable to initialise scroll animations', error);
+    });
     return () => {
       disposed = true;
       cleanup?.();
     };
-  }, [enabled, ready, pathname]);
-  return (
-    <div ref={scope} className="nd-site-motion">
-      {children}
-    </div>
-  );
+  }, [enabled, pathname]);
+
+  return <div ref={scope} className="nd-site-motion">{children}</div>;
 }

@@ -16,10 +16,7 @@ export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
 export function Logo({ onClick }: { onClick?: () => void } = {}) {
   return (
     <Link className="logo" href="/" aria-label="INDE DIGITAL home" onClick={onClick}>
-      <Mark />
-      <span>
-        <b>INDE</b> DIGITAL
-      </span>
+      <img src="/brand-assets/horizontal-color.svg" alt="INDE Digital" />
     </Link>
   );
 }

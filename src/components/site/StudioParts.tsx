@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { services, process, type ServiceKey } from '../../content';
+import { coreServices as services, process, type ServiceKey } from '../../content';
 import { Arrow, Mark } from '../../ui';
 import { serviceStories } from './studio-content';
 

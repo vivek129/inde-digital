@@ -14,7 +14,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   const enabled = ready && preference && !reduced;
 
   useEffect(() => {
-    try { setPreference(localStorage.getItem('inde-motion') !== 'off'); } catch {}
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => setReduced(media.matches);
     sync();
@@ -28,9 +27,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   }, [enabled, ready]);
 
   function toggle() {
-    const next = !preference;
-    setPreference(next);
-    try { localStorage.setItem('inde-motion', next ? 'on' : 'off'); } catch {}
+    setPreference(current => !current);
   }
 
   return <MotionContext.Provider value={{ enabled, ready, reduced, toggle }}>{children}</MotionContext.Provider>;

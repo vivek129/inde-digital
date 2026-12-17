@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import Link from 'next/link';
-import { services, type ServiceKey } from '../../content';
+import { coreServices as services, type ServiceKey } from '../../content';
 import { ServiceVisual } from './ServiceVisual';
 import { useMotion } from './motion';
 

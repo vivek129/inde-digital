@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { socialProfiles } from '../../social';
+import { services } from '../../content';
 import { Arrow, Logo } from '../../ui';
 import { useMotion } from './motion';
 import { nav } from './nav';
@@ -106,67 +108,69 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  const isContact = pathname === '/contact' || pathname === '/contact/';
   const { enabled, reduced, ready, toggle } = useMotion();
+  const studioLinks = nav.filter(({ href }) => href !== '/services/' && href !== '/contact/');
+
   return (
     <footer className="nd-foot">
-      <div className="nd-footer-invite nd-wrap">
-        <p className="nd-eyebrow">A brand to build? A challenge to solve?</p>
-        <Link href="/contact/">
-          Let’s make it
-          <br />
-          <span>happen.</span>
-          <Arrow diagonal />
-        </Link>
-        <p>
-          Good work starts with a conversation.
-          <br />
-          Bring the ambition. We’ll help connect the rest.
-        </p>
-      </div>
-      <div className="nd-footer-main nd-wrap">
-        <div>
-          <Logo />
-          <p>
-            Independent thinking.
-            <br />
-            Ideas into Impact.
-          </p>
+      <div className="ed-wrap">
+        {!isContact && (
+          <div className="nd-footer-invite">
+            <div>
+              <h2>What’s on your mind?</h2>
+              <p>Turn a rough idea into a brief you can share.</p>
+            </div>
+            <Link className="ed-button" href="/contact/">Start a project <Arrow diagonal /></Link>
+          </div>
+        )}
+        <div className="nd-footer-main">
+          <div className="nd-footer-brand">
+            <Logo />
+            <p>Brand design, marketing, custom software and AI automation.</p>
+            <div className="footer-socials">
+              {socialProfiles.map(({ platform, href }) => (
+                <a key={platform} href={href} target="_blank" rel="noopener noreferrer">{platform} <Arrow diagonal /></a>
+              ))}
+            </div>
+          </div>
+          <nav className="nd-footer-nav" aria-label="Footer navigation">
+            <div>
+              <h3><Link href="/services/">Services</Link></h3>
+              <ul>
+                {services.map((service) => (
+                  <li key={service.key}><Link href={`/services/#${service.id}`}>{service.title}</Link></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Studio</h3>
+              <ul>
+                {studioLinks.map((item) => (
+                  <li key={item.href}><Link href={item.href}>{item.href === '/about/' ? 'About INDE' : item.label}</Link></li>
+                ))}
+                <li><Link href="/brand/">Brand assets</Link></li>
+              </ul>
+            </div>
+          </nav>
         </div>
-        <nav aria-label="Footer navigation">
-          {nav.map((item) => (
-            <Link href={item.href} key={item.href}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="nd-footer-tools">
-          <Link href="/brand/">
-            Brand system <Arrow diagonal />
-          </Link>
-          <button
-            type="button"
-            disabled={!ready || reduced}
-            onClick={toggle}
-            aria-pressed={enabled}
-            title={
-              reduced
-                ? 'Motion is disabled by your system preference'
-                : undefined
-            }
-          >
-            <i
-              className={
-                enabled ? 'nd-motion-dot nd-motion-dot-on' : 'nd-motion-dot'
-              }
-            />
-            Motion {enabled ? 'on' : 'off'}
-          </button>
-          <a href="#main">Back to top ↑</a>
+        <div className="nd-footer-bottom">
+          <span>© {new Date().getFullYear()} INDE Digital</span>
+          <div className="nd-footer-tools">
+            <button
+              type="button"
+              disabled={!ready || reduced}
+              onClick={toggle}
+              aria-pressed={enabled}
+              title={reduced ? 'Motion is disabled by your system preference' : undefined}
+            >
+              <i aria-hidden="true" className={enabled ? 'nd-motion-dot nd-motion-dot-on' : 'nd-motion-dot'} />
+              {ready ? (enabled ? 'Motion on' : 'Motion off') : 'Motion'}
+            </button>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          </div>
         </div>
-      </div>
-      <div className="nd-footer-bottom nd-wrap">
-        <span>© {new Date().getFullYear()} INDE DIGITAL</span>
-        <span>Brand · Creative · Performance · Automation</span>
       </div>
     </footer>
   );
@@ -174,15 +178,13 @@ export function SiteFooter() {
 
 export function SiteFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="nd-site">
+    <div className="nd-site" id="top">
       <a className="skip" href="#main">
         Skip to content
       </a>
       <SiteHeader />
       <SiteMotion>
-        <main id="main" className="nd-main">
-          {children}
-        </main>
+        <main id="main" className="nd-main">{children}</main>
       </SiteMotion>
       <SiteFooter />
     </div>

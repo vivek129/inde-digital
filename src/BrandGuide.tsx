@@ -1,5 +1,75 @@
-import {Mark,Logo,Arrow} from './ui';
-const colours=[['Orange','#FF6200','255, 98, 0','0, 62, 100, 0'],['Navy','#0B2347','11, 35, 71','85, 51, 0, 72'],['White','#FFFFFF','255, 255, 255','0, 0, 0, 0'],['Off white','#F7F7F5','247, 247, 245','0, 0, 1, 3'],['Soft orange','#FFF0E8','255, 240, 232','0, 6, 9, 0'],['Grey','#667085','102, 112, 133','23, 16, 0, 48']];
-const assets=[['Horizontal logo','horizontal-color','wide'],['Stacked logo','stacked-color',''],['Symbol','symbol-orange',''],['Wordmark','wordmark-navy','wide'],['Reversed','horizontal-white','dark wide'],['Social avatar','avatar','dark']];
-const applications=[['LinkedIn banner','linkedin-banner'],['Social post','social-post'],['Story','social-story'],['Presentation cover','presentation-cover'],['Proposal cover','proposal-cover'],['Business card / front','business-card-front'],['Business card / back','business-card-back']];
-export default function BrandGuide(){return <><a className="skip" href="#main">Skip to content</a><header className="header"><Logo/><a className="text-link" href="/">Website preview <Arrow/></a></header><main id="main" className="brand-guide"><section className="brand-hero section"><p className="eyebrow">INDE DIGITAL / Identity system / v1.0</p><h1>One idea.<br/><span>In motion.</span></h1><p>Human creativity moving through digital systems.</p><div className="brand-actions"><a className="button primary" href="/brand-assets/INDE-brand-kit.zip" download>Download brand kit <Arrow/></a><a className="text-link" href="/brand-assets/brand-guidelines.md" download>Brand guidelines <Arrow/></a></div></section><section className="section brand-principle"><p className="eyebrow">01 / The idea</p><h2>FLOW is the connection.</h2><div className="guide-columns"><p>The mark represents an idea. Its movement represents execution. Its destination represents impact. Strategy, creativity, performance and automation belong to one connected system.</p><p>The supplied silhouette is preserved in a smooth vector trace. The new system standardises colour, lockup proportions and spacing. Its tilted dot, connected loops and rising terminal remain recognisable.</p></div><div className="brand-equation"><span>Orange = energy</span><span>Navy = trust</span><span>White = clarity</span><span>Motion = growth</span></div></section><section className="section"><p className="eyebrow">02 / A responsive logo family</p><h2>Distinctive at every scale.</h2><p className="guide-intro">Vector logos have outlined lettering. Use SVG for sharp digital and print reproduction, and transparent PNG for everyday tools.</p><div className="asset-grid">{assets.map(([title,file,cls])=><article className="asset" key={file}><div className={'asset-image '+cls}><img src={'/brand-assets/'+file+'.svg'} alt={title+' for INDE DIGITAL'}/></div><div className="asset-caption"><h3>{title}</h3><a href={'/brand-assets/'+file+'.svg'} download aria-label={'Download '+title+' SVG'}>SVG</a><a href={'/brand-assets/'+file+'.png'} download aria-label={'Download '+title+' PNG'}>PNG</a></div></article>)}</div><div className="guide-columns usage"><div><h3>Protect the shape.</h3><p>Keep clear space equal to the dot height on every side. Never stretch, add effects, redraw the loops or replace the mark with a generic symbol.</p></div><div><h3>Choose the right size.</h3><p>Use the symbol alone in compact spaces. Use the navy tile favicon at 16–32px, the symbol at 64px and above, and the horizontal lockup from 160px wide.</p><div className="size-tests">{[16,32,64].map(n=><div key={n}><img src={'/brand-assets/favicon-'+n+'.png'} width={n} height={n} alt={'INDE favicon at '+n+' pixels'}/><span>{n}px</span></div>)}</div></div></div></section><section className="section guide-colours"><p className="eyebrow">03 / Colour</p><h2>Energy, with restraint.</h2><p className="guide-intro">Aim for roughly 80% clean space, 15% navy and 5% orange across a composition. Treat this as a hierarchy, not a rigid pixel quota.</p><div className="swatches">{colours.map(([n,h,r,c])=><article key={h}><div style={{background:h}}/><h3>{n}</h3><p>{h}<br/>RGB {r}<br/>CMYK ≈ {c}</p></article>)}</div><div className="contrast-note"><h3>Readability comes first.</h3><p>Navy on white: <strong>15.61:1</strong>. Navy on orange: <strong>5.20:1</strong>. White on orange: <strong>3.00:1</strong> — avoid that pairing for text. Use orange as a graphic accent and navy for body copy and button labels. The orange display headline is a decorative brand treatment; the accessible #E85600 orange (3.40:1 against off white) is used for the live headline.</p><p>CMYK values are approximate conversions. Confirm the print profile and proof the orange with your printer.</p></div></section><section className="section typography-guide"><p className="eyebrow">04 / Typography</p><h2>Manrope.<br/>A clear point of view.</h2><div className="type-specimen">Aa Bb Cc Dd Ee<br/>0123456789</div><div className="type-table">{[['800','Display','64–164px / 0.99 / −0.06em'],['700','Heading','32–76px / 1.12 / −0.04em'],['600','Subheading','22–32px / 1.25 / −0.02em'],['500','Label & navigation','14px / 1.5 / 0 to +0.06em'],['400','Body','16–22px / 1.65 / 0']].map(([w,l,s])=><div key={w}><span style={{fontWeight:Number(w)}}>{w} / {l}</span><span>{s}</span></div>)}</div><p className="guide-footnote">Size / line height / tracking. Display sizes scale down for mobile. Keep regular body copy at 16px or above. Font included under the SIL Open Font License.</p></section><section className="section"><p className="eyebrow">05 / Graphic and motion system</p><h2>The line has a purpose.</h2><div className="guide-columns"><div><h3>Connect, reveal, respond.</h3><p>Use curves derived from the mark to connect stages, reveal an idea or lead to an action. Use single-weight line icons, thin dividers and generous space. Keep corners modest and shadows rare.</p></div><div><h3>Make movement useful.</h3><p>Interaction: 180–240ms. Section reveal: 600ms. Logo entrance: 1,500ms. Animate opacity and transforms. No scroll hijacking. Respect reduced motion and provide a motion toggle.</p></div></div><div className="tone-examples"><p>We build. We test. We learn.</p><p>Good ideas. Better execution.</p><p>Let’s make something matter.</p></div></section><section className="section"><p className="eyebrow">06 / Brand in use</p><h2>Same idea.<br/>Different expressions.</h2><div className="application-grid">{applications.map(([t,f])=><article key={f}><div><img src={'/brand-assets/'+f+'.png'} alt={t+' brand application'} loading="lazy"/></div><h3>{t}</h3><a className="text-link" href={'/brand-assets/'+f+'.svg'} download>Download vector <Arrow/></a></article>)}</div><p className="guide-footnote">Bracketed text on business and proposal templates is intentionally editable. Replace it with verified contact and client information.</p></section><section className="section guide-last"><Mark/><h2>Ideas Into Impact.</h2><a className="button primary" href="/">Explore the website <Arrow/></a></section></main><footer className="footer"><Logo/><p>INDE DIGITAL / Brand system 2026</p></footer></>}
+import { Intro } from './components/site/Editorial';
+import { SiteFrame } from './components/site/SiteFrame';
+import { Arrow } from './ui';
+
+const logos = [
+  ['Horizontal logo', 'horizontal-color', false],
+  ['Stacked logo', 'stacked-color', false],
+  ['Symbol', 'symbol-orange', false],
+  ['Wordmark', 'wordmark-navy', false],
+  ['Logo for dark backgrounds', 'horizontal-white', true],
+  ['Social avatar', 'avatar', true],
+] as const;
+
+const applications = [
+  ['LinkedIn banner', 'linkedin-banner'],
+  ['Social post', 'social-post'],
+  ['Story', 'social-story'],
+  ['Presentation cover', 'presentation-cover'],
+  ['Proposal cover', 'proposal-cover'],
+  ['Business card front', 'business-card-front'],
+  ['Business card back', 'business-card-back'],
+] as const;
+
+const colours = [
+  ['INDE Orange', '#FF6200'], ['Navy', '#0B2347'], ['White', '#FFFFFF'],
+  ['Off white', '#F7F7F5'], ['Soft orange', '#FFF0E8'], ['Grey', '#667085'],
+] as const;
+
+export default function BrandGuide() {
+  return (
+    <SiteFrame>
+      <Intro label="Identity reference" title="INDE brand assets" back={{ href: '/work/inde-in-motion/', label: 'The INDE identity' }}>
+        Download the original logo files, colour values and templates used by the studio.
+      </Intro>
+      <div className="ed-wrap ed-service-layout">
+        <nav className="ed-toc" aria-label="Brand guide sections">
+          <p className="ed-label">On this page</p>
+          <a href="#logos">Logos</a><a href="#colour">Colour</a><a href="#type-motion">Typography and motion</a><a href="#templates">Templates</a>
+          <a href="/brand-assets/brand-guidelines.md" download>Download full guidelines ↓</a>
+        </nav>
+        <div>
+          <section className="ed-practice ed-brand-part" id="logos">
+            <h2>Logos</h2>
+            <p>Use SVG for print and web layouts and PNG for everyday tools. Leave at least one dot-height of space around the mark. Use the symbol on its own where the full lockup would be too small.</p>
+            <ul className="ed-logo-list">{logos.map(([title, file, dark]) => (
+              <li key={file}>
+                <div className={dark ? 'ed-logo-sample ed-logo-sample-dark' : 'ed-logo-sample'}><img src={`/brand-assets/${file}.svg`} alt="" loading="lazy" /></div>
+                <div><h3>{title}</h3><a href={`/brand-assets/${file}.svg`} download aria-label={`Download ${title} SVG`}>SVG ↓</a><a href={`/brand-assets/${file}.png`} download aria-label={`Download ${title} PNG`}>PNG ↓</a></div>
+              </li>
+            ))}</ul>
+          </section>
+          <section className="ed-practice ed-brand-part" id="colour">
+            <h2>Colour</h2>
+            <p>Use navy for reading text and orange for emphasis. Pair orange surfaces with navy text for contrast.</p>
+            <ul className="ed-colour-list">{colours.map(([name, hex]) => <li key={hex}><div style={{ background: hex }} /><strong>{name}</strong><code>{hex}</code></li>)}</ul>
+          </section>
+          <section className="ed-practice ed-brand-part" id="type-motion">
+            <h2>Typography and motion</h2>
+            <div className="ed-type-sample" aria-hidden="true"><strong>Aa</strong><span>Manrope</span></div>
+            <p>Use Manrope 800 for display, 700 for headings and 400–500 for body text. Keep body text at least 16px on screen.</p>
+            <p>Use short transitions to show a state change or draw attention to a new section. Respect the visitor’s reduced-motion preference.</p>
+            <a className="ed-link" href="/brand-assets/Manrope-variable-latin.woff2" download>Download Manrope <Arrow /></a>
+          </section>
+          <section className="ed-practice ed-brand-part" id="templates">
+            <h2>Templates</h2>
+            <p>Replace the sample contact and project details before publishing.</p>
+            <ul className="ed-template-list">{applications.map(([title, file]) => (
+              <li key={file}><img src={`/brand-assets/${file}.png`} alt="" loading="lazy" /><strong>{title}</strong><a className="ed-link" href={`/brand-assets/${file}.svg`} download aria-label={`Download ${title} template`}>Download SVG <Arrow /></a></li>
+            ))}</ul>
+          </section>
+        </div>
+      </div>
+    </SiteFrame>
+  );
+}

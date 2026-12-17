@@ -1,0 +1,43 @@
+.countryside {
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.road-scene, .road-painting, .road-traffic, .sky-bank, .sky-bank::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Feather the moving sky into the still treeline and mountain ridge. */
+.sky-west {
+  mask-image: radial-gradient(ellipse 17% 46% at 16% 12%, black 48%, transparent 96%),
+    linear-gradient(to right, transparent 9%, black 13%),
+    linear-gradient(to bottom, black 36%, transparent 50%);
+  mask-composite: intersect;
+}
+.sky-east {
+  mask-image: radial-gradient(ellipse 16% 43% at 80% 26%, black 45%, transparent 90%),
+    linear-gradient(to right, black 83%, transparent 87.5%),
+    linear-gradient(to bottom, black 50%, transparent 60%);
+  mask-composite: intersect;
+}
+.sky-bank::before {
+  content: '';
+  background: url('/studio/road.webp') center / 100% 100% no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off) .sky-west::before {
+    animation: passing-clouds 23s ease-in-out -9s infinite alternate;
+  }
+  html:not(.motion-off) .sky-east::before {
+    animation: passing-clouds 29s ease-in-out -11s infinite alternate-reverse;
+  }
+}
+
+@keyframes passing-clouds {
+  from { transform: translateX(-1.8%); }
+  to { transform: translateX(2.2%); }
+}
