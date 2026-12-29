@@ -1,9 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '../../../seo';
 import { Intro, NotesIndex } from '../../../components/site/Editorial';
 
-export const metadata: Metadata = {
-  title: { absolute: 'Insights | INDE Digital' },
-};
+export const metadata = pageMetadata(
+  '/insights/',
+  'Marketing, Design & Automation Insights | INDE Digital',
+  'Read practical guides on planning a campaign, choosing your first business automation and adapting a logo for digital and print formats.',
+);
 
 export default function InsightsPage() {
   return (

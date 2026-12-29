@@ -1,12 +1,13 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '../../../seo';
 import { services, type StudioServiceKey } from '../../../content';
 import { Action, Intro } from '../../../components/site/Editorial';
 import '../../../inner.css';
 
-export const metadata: Metadata = {
-  title: { absolute: 'Services | INDE Digital' },
-  description: 'Explore brand strategy, creative campaigns, paid media, custom software development, AI automation, AI agents and business automation from INDE Digital.',
-};
+export const metadata = pageMetadata(
+  '/services/',
+  'Digital Marketing, Software & AI Services | INDE Digital',
+  'Explore brand strategy, creative campaigns, paid media, custom software development, AI automation, AI agents and business automation from INDE Digital.',
+);
 
 const briefs: Record<StudioServiceKey, { intro?: string; scenario: string; example: string; action: string }> = {
   strategy: {

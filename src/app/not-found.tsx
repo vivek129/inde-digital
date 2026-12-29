@@ -1,6 +1,11 @@
 import { SiteFrame } from '../components/site/SiteFrame';
 import { Action, Intro } from '../components/site/Editorial';
 
+export const metadata = {
+  title: 'Page not found | INDE Digital',
+  robots: { index: false, follow: true },
+};
+
 export default function NotFound() {
   return (
     <SiteFrame>

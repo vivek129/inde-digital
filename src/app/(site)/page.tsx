@@ -1,17 +1,31 @@
-import type { Metadata } from 'next';
+import { pageMetadata, organization, siteUrl } from '../../seo';
+import { StructuredData } from '../../components/site/StructuredData';
 import Link from 'next/link';
 import { Action, NotesIndex, ServiceIndex, WorkFeature } from '../../components/site/Editorial';
 import { studioFaqs } from '../../components/site/studio-content';
 import { BannerScene } from '../../components/site/BannerScene';
 import Loop from '../../sections/Loop';
 
-export const metadata: Metadata = {
-  title: { absolute: 'INDE Digital | Brand, Marketing, Custom Software & AI' },
-};
+export const metadata = pageMetadata(
+  '/',
+  'INDE Digital | Brand, Marketing, Custom Software & AI',
+  'INDE Digital builds brands, runs campaigns and develops custom software, AI agents and automated workflows for business teams.',
+);
 
 export default function HomePage() {
   return (
     <>
+      <StructuredData data={{
+        '@graph': [
+          organization,
+          {
+            '@type': 'WebSite',
+            name: 'INDE Digital',
+            ...(siteUrl && { url: siteUrl }),
+            publisher: { '@type': 'Organization', name: organization.name, '@id': organization['@id'] },
+          },
+        ],
+      }} />
       <section className="journey" aria-labelledby="home-title">
         <BannerScene />
         <div className="journey-copy">

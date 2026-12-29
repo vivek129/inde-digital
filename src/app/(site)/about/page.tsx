@@ -1,12 +1,13 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '../../../seo';
 import { Action, Intro } from '../../../components/site/Editorial';
 import { StudioAnimation } from '../../../components/site/StudioAnimation';
 import '../../../inner.css';
 
-export const metadata: Metadata = {
-  title: { absolute: 'About the Studio | INDE Digital' },
-  description: 'Meet INDE Digital, an independent studio for brand design, campaigns, custom software and AI automation. See how we approach a brief and work with your team.',
-};
+export const metadata = pageMetadata(
+  '/about/',
+  'About the Studio | INDE Digital',
+  'Meet the independent studio behind INDE Digital and learn how we work with clients on brand design, campaigns, software and automation.',
+);
 
 export default function AboutPage() {
   return (

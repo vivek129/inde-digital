@@ -1,11 +1,13 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '../../../seo';
 import { services } from '../../../content';
 import { ContactForm } from '../../../components/site/ContactForm';
 import { Action } from '../../../components/site/Editorial';
 
-export const metadata: Metadata = {
-  title: { absolute: 'Start a project | INDE Digital' },
-};
+export const metadata = pageMetadata(
+  '/contact/',
+  'Start a Project | INDE Digital',
+  'Prepare a project brief for INDE Digital. Choose your services, describe your goals and download a copy to share with the studio.',
+);
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string | string[] }> }) {
   const { service: query } = await searchParams;

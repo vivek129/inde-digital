@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { pageMetadata, organization, siteUrl } from '../../../../seo';
+import { StructuredData } from '../../../../components/site/StructuredData';
 import { NoteArt } from '../../../../components/site/StudioArt';
 import { notFound } from 'next/navigation';
 import { insights } from '../../../../content';
@@ -13,7 +15,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const note = insights.find((item) => item.slug === slug);
-  return { title: { absolute: note ? note.title + ' | INDE Digital' : 'Insights | INDE Digital' }, description: note?.summary };
+  if (!note) notFound();
+  return pageMetadata(`/insights/${slug}/`, `${note.title} | INDE Digital`, note.summary, 'article');
 }
 
 export default async function InsightPage({ params }: { params: Promise<Params> }) {
@@ -24,6 +27,14 @@ export default async function InsightPage({ params }: { params: Promise<Params> 
 
   return (
     <article>
+      <StructuredData data={{
+        '@type': 'Article',
+        headline: note.title,
+        description: note.summary,
+        articleSection: note.category,
+        author: organization,
+        ...(siteUrl && { url: `${siteUrl}/insights/${slug}/` }),
+      }} />
       <Intro label={note.category} title={note.title} back={{ href: '/insights/', label: 'All insights' }}>{note.summary}</Intro>
       <div className="ed-wrap ed-article-layout">
         <nav className="ed-toc" aria-label="In this article">

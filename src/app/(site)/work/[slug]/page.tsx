@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { pageMetadata, organization, siteUrl } from '../../../../seo';
+import { StructuredData } from '../../../../components/site/StructuredData';
 import { notFound } from 'next/navigation';
 import { caseStudies } from '../../../../content';
 import { Action, IdentitySpread, Intro } from '../../../../components/site/Editorial';
@@ -11,7 +13,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
-  return { title: { absolute: slug === 'inde-in-motion' ? 'The INDE identity | INDE Digital' : 'Work | INDE Digital' } };
+  const study = caseStudies.find(item => item.slug === slug && item.published);
+  if (!study) notFound();
+  return pageMetadata(
+    `/work/${slug}/`,
+    'The INDE Identity Case Study | INDE Digital',
+    'See how INDE Digital turned a handwritten mark into a logo family, a responsive website and templates for social media and print.',
+    'article',
+  );
 }
 
 export default async function WorkStudyPage({ params }: { params: Promise<Params> }) {
@@ -21,6 +30,13 @@ export default async function WorkStudyPage({ params }: { params: Promise<Params
 
   return (
     <>
+      <StructuredData data={{
+        '@type': 'Article',
+        headline: 'The INDE identity',
+        description: study.challenge,
+        author: organization,
+        ...(siteUrl && { url: `${siteUrl}/work/${slug}/` }),
+      }} />
       <Intro label="Studio case study" title="The INDE identity" back={{ href: '/work/', label: 'All work' }}>
         We built a visual system around our handwritten mark so it could work across a proposal, a social post and a small screen.
       </Intro>

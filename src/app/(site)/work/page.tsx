@@ -1,9 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '../../../seo';
 import { Intro, WorkFeature } from '../../../components/site/Editorial';
 
-export const metadata: Metadata = {
-  title: { absolute: 'Work | INDE Digital' },
-};
+export const metadata = pageMetadata(
+  '/work/',
+  'Studio Work & Case Studies | INDE Digital',
+  'Explore INDE Digital’s studio work, including the handwritten logo, visual identity and brand templates behind our own website.',
+);
 
 export default function WorkPage() {
   return (
