@@ -173,6 +173,19 @@ figcaption{font-size:13px;color:var(--ed-secondary);margin-top:12px}
 }
 @keyframes banner-rise{from{opacity:0;transform:translateY(32px)}}
 @keyframes banner-landscape{from{transform:scale(1.065)}}
+.inde-whatsapp-contact{
+  position:fixed;
+  left:max(18px,env(safe-area-inset-left));
+  bottom:max(18px,env(safe-area-inset-bottom));
+  width:54px;height:54px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#168b50;color:#fff;
+  box-shadow:0 4px 14px #123c292e;
+  z-index:15;
+}
+.inde-whatsapp-contact svg{width:30px;height:30px}
+.inde-whatsapp-contact:hover{background:#107443}
+.banner-call{white-space:nowrap}
 @media(max-width:1000px){
   .ed-notes{gap:18px}
   .ed-notes h3{font-size:28px}

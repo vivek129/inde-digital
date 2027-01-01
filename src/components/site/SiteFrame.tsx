@@ -9,6 +9,7 @@ import { Arrow, Logo } from '../../ui';
 import { useMotion } from './motion';
 import { nav } from './nav';
 import { SiteMotion } from './SiteMotion';
+import { WhatsAppContact } from './WhatsAppContact';
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -187,6 +188,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
         <main id="main" className="nd-main">{children}</main>
       </SiteMotion>
       <SiteFooter />
+      <WhatsAppContact />
     </div>
   );
 }

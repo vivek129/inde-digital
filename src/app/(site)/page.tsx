@@ -5,6 +5,7 @@ import { Action, NotesIndex, ServiceIndex, WorkFeature } from '../../components/
 import { studioFaqs } from '../../components/site/studio-content';
 import { BannerScene } from '../../components/site/BannerScene';
 import Loop from '../../sections/Loop';
+import { studioCallHref } from '../../contact-links';
 
 export const metadata = pageMetadata(
   '/',
@@ -34,6 +35,12 @@ export default function HomePage() {
           <div className="ed-actions">
             <a href="#services" className="ed-button">Explore services <span aria-hidden="true">↓</span></a>
             <Link href="/work/" className="ed-button secondary">Our work <span aria-hidden="true">↗</span></Link>
+            <a href={studioCallHref} className="ed-button secondary banner-call">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true">
+                <path d="m8 3 3 5-2 2c1.2 2.5 2.5 3.8 5 5l2-2 5 3-1 4c-8 1-17-8-16-16l4-1Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+              </svg>
+              Call us
+            </a>
           </div>
         </div>
       </section>
